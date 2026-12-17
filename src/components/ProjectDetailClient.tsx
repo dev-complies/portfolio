@@ -246,16 +246,16 @@ function TwiceProjectShowcase({
               <motion.div
                 key="live-iphone-center"
                 style={{ y: middleMobileY }}
-                className="relative mx-auto aspect-[390/844] w-full max-w-[360px] rounded-[42px] border-[10px] border-[#18191b] bg-[#18191b] shadow-[0_30px_70px_rgba(0,0,0,0.3)]"
+                className="relative mx-auto aspect-[430/780] w-full max-w-[390px] rounded-[40px] border-[9px] border-[#18191b] bg-[#18191b] shadow-[0_30px_70px_rgba(0,0,0,0.3)]"
               >
                 {/* Dynamic Island */}
-                <div className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-5 w-24 -translate-x-1/2 rounded-full bg-[#0e0f10]" />
-                <div className="relative h-full w-full overflow-hidden rounded-[32px] bg-white">
+                <div className="pointer-events-none absolute top-2 left-1/2 z-20 h-4 w-20 -translate-x-1/2 rounded-full bg-[#0e0f10]" />
+                <div className="relative h-full w-full overflow-hidden rounded-[31px] bg-white">
                   <ScaledLiveIframe
                     src={showcase.liveIframeUrl}
                     title={`${title} mobile live website`}
-                    targetWidth={390}
-                    targetHeight={844}
+                    targetWidth={430}
+                    targetHeight={780}
                   />
                 </div>
               </motion.div>
