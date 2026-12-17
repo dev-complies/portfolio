@@ -282,15 +282,15 @@ function MobileShowcase({
     >
       {/* Centered Tall Live Interactive iPhone */}
       <div className="px-6 pb-24 sm:px-12 sm:pb-32 md:px-20">
-        <div className="relative mx-auto aspect-[390/844] w-full max-w-[380px] rounded-[44px] border-[10px] border-[#18191b] bg-[#18191b] shadow-[0_30px_70px_rgba(0,0,0,0.3)]">
+        <div className="relative mx-auto aspect-[390/740] w-full max-w-[350px] rounded-[42px] border-[10px] border-[#18191b] bg-[#18191b] shadow-[0_30px_70px_rgba(0,0,0,0.3)]">
           {/* Dynamic Island */}
-          <div className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-4 w-24 -translate-x-1/2 rounded-full bg-[#0e0f10]" />
-          <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-white">
+          <div className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-4 w-22 -translate-x-1/2 rounded-full bg-[#0e0f10]" />
+          <div className="relative h-full w-full overflow-hidden rounded-[32px] bg-white">
             <ScaledLiveIframe
               src={showcase.liveIframeUrl}
               title={`${title} mobile live website`}
               targetWidth={390}
-              targetHeight={844}
+              targetHeight={740}
             />
           </div>
         </div>
