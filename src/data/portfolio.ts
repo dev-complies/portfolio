@@ -204,7 +204,7 @@ export const portfolioData = {
       caseStudy: {
         subtitle:
           "Built a full-stack healthcare platform for Swaraj Hospital with online OPD booking, multi-role administrative dashboards, doctor management, patient callback tracking, recruitment management and an integrated content management system.",
-        role: "Full Stack Developer",
+        role: "Full Stack Developer · Undergrads Media",
         duration: "Healthcare Management & Appointment Booking Platform",
         tools: [
           "Full Stack Development",
@@ -299,6 +299,7 @@ export const portfolioData = {
           ],
           details: [
             { label: "Client", value: "Swaraj Hospital" },
+            { label: "Agency", value: "Undergrads Media" },
             { label: "Industry", value: "Healthcare" },
             { label: "Role", value: "Full Stack Developer" },
             { label: "Project Type", value: "Commercial Web Application" },
