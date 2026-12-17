@@ -79,6 +79,17 @@ export default function Projects({
       duration: 0.45,
       ease: "power3",
     });
+
+    const resetModal = () => setModal((prev) => ({ ...prev, active: false }));
+    window.addEventListener("pageshow", resetModal);
+    window.addEventListener("popstate", resetModal);
+    window.addEventListener("blur", resetModal);
+
+    return () => {
+      window.removeEventListener("pageshow", resetModal);
+      window.removeEventListener("popstate", resetModal);
+      window.removeEventListener("blur", resetModal);
+    };
   }, []);
 
   const moveItems = (x: number, y: number) => {
@@ -99,6 +110,7 @@ export default function Projects({
     <section
       id="work"
       onMouseMove={(e) => moveItems(e.clientX, e.clientY)}
+      onMouseLeave={() => setModal((prev) => ({ ...prev, active: false }))}
       className="relative z-10 bg-white px-6 pb-20 text-[#1c1d20] sm:px-12 md:px-24 lg:px-36"
     >
       <div className="mx-auto max-w-[1300px]">
@@ -111,6 +123,7 @@ export default function Projects({
             <Link
               key={project.slug}
               href={`/work/${project.slug}`}
+              onClick={() => setModal({ active: false, index })}
               onMouseEnter={(e) =>
                 manageModal(true, index, e.clientX, e.clientY)
               }
