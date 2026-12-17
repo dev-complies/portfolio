@@ -14,6 +14,39 @@ import Header from "./Header";
 import RoundedButton from "./RoundedButton";
 import Footer from "./Footer";
 
+function ScaledLiveIframe({ src, title }: { src: string; title: string }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0.7);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    const updateScale = () => {
+      setScale(el.clientWidth / 1440);
+    };
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  return (
+    <div ref={wrapperRef} className="relative h-full w-full overflow-hidden bg-white">
+      <iframe
+        src={src}
+        title={title}
+        style={{
+          width: "1440px",
+          height: "900px",
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+        }}
+        className="border-0 bg-white"
+      />
+    </div>
+  );
+}
+
 function MacBookMockup({
   children,
 }: {
@@ -101,10 +134,9 @@ function TwiceProjectShowcase({
 
         <MacBookMockup>
           {interactiveLive ? (
-            <iframe
+            <ScaledLiveIframe
               src={showcase.liveIframeUrl}
               title={`${title} live website`}
-              className="h-full w-full border-0 bg-white"
             />
           ) : (
             <AnimatePresence mode="wait">
