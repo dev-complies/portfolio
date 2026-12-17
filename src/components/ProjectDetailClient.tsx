@@ -385,11 +385,11 @@ function SwarajCaseStudyContent({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-10%" }}
             transition={{ duration: 0.45 }}
-            className="relative overflow-hidden rounded-3xl bg-[#141516] p-8 text-white sm:p-10"
+            className="relative overflow-hidden rounded-3xl bg-[#1E1829] p-8 text-white sm:p-10"
           >
-            <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#455CE9]/20 blur-[80px]" />
+            <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#1E1829]/40 blur-[80px]" />
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] tracking-widest text-neutral-300 uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#455CE9]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
               01 · Project Overview
             </span>
             <h2 className="mt-5 text-2xl font-normal tracking-tight sm:text-3xl">
@@ -449,7 +449,7 @@ function SwarajCaseStudyContent({
         <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-10">
           <div className="flex flex-col justify-between gap-6 border-b border-neutral-200 pb-8 lg:flex-row lg:items-end">
             <div>
-              <p className="text-xs tracking-widest text-[#455CE9] uppercase">
+              <p className="text-xs tracking-widest text-[#1E1829] uppercase">
                 03 &amp; 04 · Interactive Role Architecture
               </p>
               <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#1c1d20] sm:text-3xl">
@@ -469,7 +469,7 @@ function SwarajCaseStudyContent({
                   onClick={() => setActiveRoleIdx(idx)}
                   className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-medium transition-all sm:text-sm ${
                     activeRoleIdx === idx
-                      ? "bg-[#141516] text-white shadow-sm"
+                      ? "bg-[#1E1829] text-white shadow-sm"
                       : "text-neutral-600 hover:text-[#1c1d20]"
                   }`}
                 >
@@ -491,7 +491,7 @@ function SwarajCaseStudyContent({
                 className="flex flex-col justify-between rounded-2xl bg-[#f7f8fa] p-6 sm:p-8"
               >
                 <div>
-                  <span className="font-mono text-xs text-[#455CE9]">
+                  <span className="font-mono text-xs text-[#1E1829]">
                     INTERFACE 0{activeRoleIdx + 1}
                   </span>
                   <h3 className="mt-1 text-2xl font-medium tracking-tight text-[#1c1d20]">
@@ -510,7 +510,7 @@ function SwarajCaseStudyContent({
                       key={item}
                       className="flex items-start gap-2.5 rounded-xl border border-neutral-200/80 bg-white p-3.5 text-sm font-light text-[#1c1d20]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#455CE9]" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1E1829]" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -520,7 +520,7 @@ function SwarajCaseStudyContent({
 
             {/* Role-Based Access Matrix */}
             <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-              <div className="grid grid-cols-[1fr_80px_100px] bg-[#141516] px-5 py-3.5 text-[11px] font-medium tracking-wider text-white uppercase">
+              <div className="grid grid-cols-[1fr_80px_100px] bg-[#1E1829] px-5 py-3.5 text-[11px] font-medium tracking-wider text-white uppercase">
                 <span>Module Access</span>
                 <span className="text-center">Admin</span>
                 <span className="text-center">Super Admin</span>
@@ -535,7 +535,7 @@ function SwarajCaseStudyContent({
                       i !== 0 ? "border-t border-neutral-200" : ""
                     } ${
                       highlightAdmin || highlightSuper
-                        ? "bg-[#455CE9]/5"
+                        ? "bg-[#1E1829]/6"
                         : "bg-white"
                     }`}
                   >
@@ -544,12 +544,12 @@ function SwarajCaseStudyContent({
                     </span>
                     <span className="text-center font-semibold">
                       {row.admin ? (
-                        <span className="text-[#455CE9]">✓</span>
+                        <span className="text-[#1E1829]">✓</span>
                       ) : (
                         <span className="text-neutral-300">—</span>
                       )}
                     </span>
-                    <span className="text-center font-semibold text-[#455CE9]">
+                    <span className="text-center font-semibold text-[#1E1829]">
                       {row.superAdmin ? "✓" : "—"}
                     </span>
                   </div>
@@ -566,7 +566,7 @@ function SwarajCaseStudyContent({
               key={h.label}
               className={`rounded-2xl p-6 ${
                 idx === 0 || idx === 4
-                  ? "bg-[#141516] text-white"
+                  ? "bg-[#1E1829] text-white"
                   : "border border-neutral-200 bg-[#FAF9F6] text-[#1c1d20]"
               }`}
             >
@@ -608,7 +608,7 @@ function SwarajCaseStudyContent({
                     href={row.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-[#455CE9] hover:underline"
+                    className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-[#1E1829] hover:underline"
                   >
                     <span>{row.value}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
