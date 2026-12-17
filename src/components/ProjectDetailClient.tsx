@@ -14,7 +14,17 @@ import Header from "./Header";
 import RoundedButton from "./RoundedButton";
 import Footer from "./Footer";
 
-function ScaledLiveIframe({ src, title }: { src: string; title: string }) {
+function ScaledLiveIframe({
+  src,
+  title,
+  targetWidth = 1440,
+  targetHeight = 900,
+}: {
+  src: string;
+  title: string;
+  targetWidth?: number;
+  targetHeight?: number;
+}) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.7);
   const [isUnlocked, setIsUnlocked] = useState(false);
@@ -23,13 +33,13 @@ function ScaledLiveIframe({ src, title }: { src: string; title: string }) {
     const el = wrapperRef.current;
     if (!el) return;
     const updateScale = () => {
-      setScale(el.clientWidth / 1440);
+      setScale(el.clientWidth / targetWidth);
     };
     updateScale();
     const ro = new ResizeObserver(updateScale);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [targetWidth]);
 
   return (
     <div
@@ -41,8 +51,8 @@ function ScaledLiveIframe({ src, title }: { src: string; title: string }) {
         src={src}
         title={title}
         style={{
-          width: "1440px",
-          height: "900px",
+          width: `${targetWidth}px`,
+          height: `${targetHeight}px`,
           transform: `scale(${scale})`,
           transformOrigin: "top left",
         }}
@@ -56,8 +66,8 @@ function ScaledLiveIframe({ src, title }: { src: string; title: string }) {
           onClick={() => setIsUnlocked(true)}
           className="absolute inset-0 z-10 flex cursor-pointer items-end justify-center bg-transparent pb-4"
         >
-          <span className="rounded-full bg-[#141516]/80 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition-transform hover:scale-105">
-            Click inside to scroll &amp; interact
+          <span className="rounded-full bg-[#141516]/85 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-transform hover:scale-105">
+            Click to scroll live
           </span>
         </button>
       )}
@@ -218,28 +228,47 @@ function TwiceProjectShowcase({
         </MacBookMockup>
       </div>
 
-      {/* 5. 3-Column Scalable & Staggered Mobile Screens Showcase */}
+      {/* 5. 3-Column Scalable & Staggered Mobile Showcase (Center = Live Interactive iPhone) */}
       <div
         ref={mobileRowRef}
         className="px-6 pt-8 pb-24 sm:px-12 sm:pb-32 md:px-20"
       >
-        <div className="mx-auto grid max-w-[1260px] grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-8 lg:gap-14">
-          {showcase.mobileScreens.map((mobileSrc, idx) => (
-            <motion.button
-              key={`${mobileSrc}-${idx}`}
-              type="button"
-              onClick={() => setZoomedMobile(mobileSrc)}
-              style={{ y: idx === 1 ? middleMobileY : sideMobileY }}
-              className="group relative mx-auto aspect-[390/844] w-full max-w-[360px] cursor-zoom-in overflow-hidden rounded-[26px] shadow-[0_24px_55px_rgba(0,0,0,0.22)] transition-transform duration-500 ease-out hover:scale-[1.03]"
-            >
-              <Image
-                src={mobileSrc}
-                alt={`${title} mobile view ${idx + 1}`}
-                fill
-                className="object-cover object-top"
-              />
-            </motion.button>
-          ))}
+        <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-center gap-8 sm:grid-cols-3 sm:gap-8 lg:gap-14">
+          {showcase.mobileScreens.map((mobileSrc, idx) =>
+            idx === 1 ? (
+              <motion.div
+                key="live-iphone-center"
+                style={{ y: middleMobileY }}
+                className="relative mx-auto aspect-[390/844] w-full max-w-[360px] rounded-[42px] border-[10px] border-[#18191b] bg-[#18191b] shadow-[0_30px_70px_rgba(0,0,0,0.3)]"
+              >
+                {/* Dynamic Island */}
+                <div className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-5 w-24 -translate-x-1/2 rounded-full bg-[#0e0f10]" />
+                <div className="relative h-full w-full overflow-hidden rounded-[32px] bg-white">
+                  <ScaledLiveIframe
+                    src={showcase.liveIframeUrl}
+                    title={`${title} mobile live website`}
+                    targetWidth={390}
+                    targetHeight={844}
+                  />
+                </div>
+              </motion.div>
+            ) : (
+              <motion.button
+                key={`${mobileSrc}-${idx}`}
+                type="button"
+                onClick={() => setZoomedMobile(mobileSrc)}
+                style={{ y: sideMobileY }}
+                className="group relative mx-auto aspect-[390/844] w-full max-w-[360px] cursor-zoom-in overflow-hidden rounded-[26px] shadow-[0_24px_55px_rgba(0,0,0,0.22)] transition-transform duration-500 ease-out hover:scale-[1.03]"
+              >
+                <Image
+                  src={mobileSrc}
+                  alt={`${title} mobile view ${idx + 1}`}
+                  fill
+                  className="object-cover object-top"
+                />
+              </motion.button>
+            )
+          )}
         </div>
       </div>
 

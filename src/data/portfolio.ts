@@ -344,7 +344,7 @@ export const portfolioData = {
           mobileScreens: [
             "/images/swaraj-mobile-hero.png",
             "/images/swaraj-mobile-doctors.png",
-            "/images/swaraj-mobile-hero.png",
+            "/images/swaraj-mobile-doctors.png",
           ],
         },
         galleryImages: [
