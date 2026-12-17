@@ -187,26 +187,15 @@ function SageDomeTransition({ color }: { color: string }) {
   );
 }
 
-function TwiceProjectShowcase({
+function LaptopShowcase({
   showcase,
   title,
-  showBottomDome = true,
 }: {
   showcase: NonNullable<NonNullable<ProjectItem["caseStudy"]>["twiceShowcase"]>;
   title: string;
-  showBottomDome?: boolean;
 }) {
   const [screenIndex, setScreenIndex] = useState(0);
   const [interactiveLive, setInteractiveLive] = useState(false);
-  const [zoomedMobile, setZoomedMobile] = useState<string | null>(null);
-  const mobileRowRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress: mobileProgress } = useScroll({
-    target: mobileRowRef,
-    offset: ["start end", "end start"],
-  });
-  const middleMobileY = useTransform(mobileProgress, [0, 1], [40, -40]);
-  const sideMobileY = useTransform(mobileProgress, [0, 1], [-20, 20]);
 
   useEffect(() => {
     if (interactiveLive) return;
@@ -219,116 +208,92 @@ function TwiceProjectShowcase({
   return (
     <div
       style={{ backgroundColor: showcase.canvasColor }}
-      className="relative w-full pt-24 pb-10 sm:pt-32"
+      className="relative w-full px-6 py-20 sm:px-12 sm:py-28 md:px-20"
     >
-      {/* 1. First MacBook Pro 16" Mockup — Auto-playing Live Screens / Interactive Iframe */}
-      <div className="px-6 pb-20 sm:px-12 sm:pb-28 md:px-20">
-        <div className="mx-auto mb-5 flex max-w-[1060px] items-center justify-between">
-          <div className="flex items-center gap-2 text-xs tracking-widest text-[#1c1d20]/70 uppercase">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600" />
-            <span>
-              {interactiveLive
-                ? "Interactive Live Website"
-                : "Live Screens Tour"}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setInteractiveLive((v) => !v)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1c1d20] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#455CE9]"
-          >
-            {interactiveLive ? (
-              <>
-                <Play className="h-3 w-3" />
-                <span>Auto-Play Screens</span>
-              </>
-            ) : (
-              <>
-                <Globe className="h-3 w-3" />
-                <span>Interact Live</span>
-              </>
-            )}
-          </button>
+      <div className="mx-auto mb-5 flex max-w-[1060px] items-center justify-between">
+        <div className="flex items-center gap-2 text-xs tracking-widest text-[#1c1d20]/70 uppercase">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600" />
+          <span>
+            {interactiveLive
+              ? "Interactive Live Website"
+              : "Live Screens Tour (Auto-Play)"}
+          </span>
         </div>
-
-        <MacBookMockup>
+        <button
+          type="button"
+          onClick={() => setInteractiveLive((v) => !v)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1c1d20] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#455CE9]"
+        >
           {interactiveLive ? (
-            <ScaledLiveIframe
-              src={showcase.liveIframeUrl}
-              title={`${title} live website`}
-            />
+            <>
+              <Play className="h-3 w-3" />
+              <span>Auto-Play Screens</span>
+            </>
           ) : (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={showcase.macbook1Screens[screenIndex]}
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.65, ease: [0.33, 1, 0.68, 1] }}
-                className="relative h-full w-full"
-              >
-                <Image
-                  src={showcase.macbook1Screens[screenIndex]}
-                  alt={`${title} screen ${screenIndex + 1}`}
-                  fill
-                  className="object-cover object-top"
-                />
-              </motion.div>
-            </AnimatePresence>
+            <>
+              <Globe className="h-3 w-3" />
+              <span>Interact Live</span>
+            </>
           )}
-        </MacBookMockup>
+        </button>
       </div>
 
-      {/* 2. Frameless Screen Capture (optional) */}
-      {showcase.framelessScreen && (
-        <div className="px-6 pb-20 sm:px-16 sm:pb-28 md:px-28">
-          <div className="mx-auto max-w-[1060px] overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.16)]">
-            <Image
-              src={showcase.framelessScreen}
-              alt={`${title} doctors directory`}
-              width={1440}
-              height={900}
-              className="h-auto w-full"
-            />
-          </div>
-        </div>
-      )}
-
-      {/* 3. Full-Bleed Dark-Scrim Showcase Band (optional) */}
-      {showcase.fullBleedScreen && (
-        <div className="relative my-8 w-full overflow-hidden">
-          <div className="relative aspect-[16/9] max-h-[620px] w-full">
-            <Image
-              src={showcase.fullBleedScreen}
-              alt={`${title} clinical comparison`}
-              fill
-              className="object-cover object-top"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-[#0B0C0F]/20" />
-          </div>
-        </div>
-      )}
-
-      {/* 4. Second MacBook Pro 16" Mockup (optional) */}
-      {showcase.macbook2Screen && (
-        <div className="px-6 pt-20 pb-20 sm:px-12 sm:pt-28 sm:pb-28 md:px-20">
-          <MacBookMockup>
-            <div className="relative h-full w-full">
+      <MacBookMockup>
+        {interactiveLive ? (
+          <ScaledLiveIframe
+            src={showcase.liveIframeUrl}
+            title={`${title} live website`}
+          />
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={showcase.macbook1Screens[screenIndex]}
+              initial={{ opacity: 0, scale: 1.02 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.65, ease: [0.33, 1, 0.68, 1] }}
+              className="relative h-full w-full"
+            >
               <Image
-                src={showcase.macbook2Screen}
-                alt={`${title} specialities`}
+                src={showcase.macbook1Screens[screenIndex]}
+                alt={`${title} screen ${screenIndex + 1}`}
                 fill
                 className="object-cover object-top"
               />
-            </div>
-          </MacBookMockup>
-        </div>
-      )}
+            </motion.div>
+          </AnimatePresence>
+        )}
+      </MacBookMockup>
+    </div>
+  );
+}
 
-      {/* 5. 3-Column Scalable & Staggered Mobile Showcase (Center = Live Interactive iPhone) */}
+function MobileShowcase({
+  showcase,
+  title,
+}: {
+  showcase: NonNullable<NonNullable<ProjectItem["caseStudy"]>["twiceShowcase"]>;
+  title: string;
+}) {
+  const [zoomedMobile, setZoomedMobile] = useState<string | null>(null);
+  const mobileRowRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress: mobileProgress } = useScroll({
+    target: mobileRowRef,
+    offset: ["start end", "end start"],
+  });
+  const middleMobileY = useTransform(mobileProgress, [0, 1], [40, -40]);
+  const sideMobileY = useTransform(mobileProgress, [0, 1], [-20, 20]);
+
+  return (
+    <div
+      style={{ backgroundColor: showcase.canvasColor }}
+      className="relative w-full pt-20 pb-10 sm:pt-28"
+    >
+      {/* 3-Column Scalable & Staggered Mobile Showcase (Center = Live Interactive iPhone) */}
       <div
         ref={mobileRowRef}
-        className="px-6 pt-8 pb-24 sm:px-12 sm:pb-32 md:px-20"
+        className="px-6 pb-24 sm:px-12 sm:pb-32 md:px-20"
       >
         <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-center gap-8 sm:grid-cols-3 sm:gap-8 lg:gap-14">
           {showcase.mobileScreens.map((mobileSrc, idx) =>
@@ -398,7 +363,7 @@ function TwiceProjectShowcase({
       </AnimatePresence>
 
       {/* Curved Sage-Gray Dome Transition into Dark Footer */}
-      {showBottomDome && <SageDomeTransition color={showcase.canvasColor} />}
+      <SageDomeTransition color={showcase.canvasColor} />
     </div>
   );
 }
@@ -696,18 +661,14 @@ export default function ProjectDetailClient({
           )}
         </section>
 
-        {/* Twice-Style Multi-Screen & MacBook Showcase (before text when swarajDetails is present) */}
+        {/* 2. Laptop Screen Showcase (Auto-Play Screens by default) */}
         {cs?.twiceShowcase && (
-          <TwiceProjectShowcase
-            showcase={cs.twiceShowcase}
-            title={project.title}
-            showBottomDome={!cs.swarajDetails}
-          />
+          <LaptopShowcase showcase={cs.twiceShowcase} title={project.title} />
         )}
 
-        {/* Structured Client Project Details (Swaraj Hospital) */}
+        {/* 3. Structured Client Project Details (Swaraj Hospital) */}
         {cs?.swarajDetails && (
-          <section className="px-6 pt-20 pb-12 sm:px-12 sm:pt-24 md:px-24 lg:px-36">
+          <section className="px-6 pt-20 pb-20 sm:px-12 sm:pt-24 sm:pb-24 md:px-24 lg:px-36">
             <div className="mx-auto flex max-w-[1300px] flex-col gap-16">
               {/* Project Overview */}
               <div className="border-t border-neutral-300 pt-12">
@@ -819,8 +780,10 @@ export default function ProjectDetailClient({
           </section>
         )}
 
-        {/* Closing Visual Banner + Animated Curved Footer Dome */}
-        {(!cs?.twiceShowcase || cs?.swarajDetails) && (
+        {/* 4. Mobile Screens Showcase + Curved Sage Dome into Dark Footer */}
+        {cs?.twiceShowcase ? (
+          <MobileShowcase showcase={cs.twiceShowcase} title={project.title} />
+        ) : (
           <CurvedFooterDome
             footerBannerImage={cs?.footerBannerImage}
             title={project.title}
