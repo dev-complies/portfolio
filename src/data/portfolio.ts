@@ -93,7 +93,10 @@ export interface TechIconItem {
     | "photoshop"
     | "firefly"
     | "docker"
-    | "leetcode";
+    | "leetcode"
+    | "antigravity"
+    | "claude"
+    | "codex";
 }
 
 export interface SocialLink {
@@ -571,6 +574,27 @@ export const portfolioData = {
       tileColor: "#ece7df",
       accent: "#FFA116",
       iconKey: "leetcode",
+    },
+    {
+      name: "Antigravity",
+      category: "AI IDE",
+      tileColor: "#e2e6f0",
+      accent: "#4285F4",
+      iconKey: "antigravity",
+    },
+    {
+      name: "Claude",
+      category: "AI Assistant",
+      tileColor: "#f0e5df",
+      accent: "#D97757",
+      iconKey: "claude",
+    },
+    {
+      name: "Codex",
+      category: "AI Coding",
+      tileColor: "#e0e7e5",
+      accent: "#10A37F",
+      iconKey: "codex",
     },
   ] satisfies TechIconItem[],
 

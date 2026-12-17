@@ -8,7 +8,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
   switch (iconKey) {
     case "html":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="html-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FF6B3D" />
@@ -23,7 +23,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "css":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="css-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#38BDF8" />
@@ -38,7 +38,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "typescript":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="ts-top" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#5299E5" />
@@ -75,7 +75,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "python":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="py-blue" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#5A9FD4" />
@@ -105,7 +105,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "react":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="react-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#67E8F9" />
@@ -128,7 +128,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "nextjs":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="next-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#3F3F46" />
@@ -151,7 +151,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "nodejs":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="node-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#4ADE80" />
@@ -176,7 +176,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "tailwind":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="tw-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#7DD3FC" />
@@ -195,7 +195,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "figma":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           {/* 3D offset backing */}
           <g transform="translate(0, 6)" opacity="0.22">
             <rect x="34" y="16" width="52" height="88" rx="22" fill="#1c1d20" />
@@ -210,7 +210,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "gsap":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="gsap-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#A3E635" />
@@ -235,7 +235,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "photoshop":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="ps-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#002B4D" />
@@ -250,7 +250,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "firefly":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="ff-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FF4D00" />
@@ -267,7 +267,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "leetcode":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="lc-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#2D2D2D" />
@@ -281,9 +281,63 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
         </svg>
       );
 
+    case "antigravity":
+      return (
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+          <defs>
+            <linearGradient id="ag-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#60A5FA" />
+              <stop offset="50%" stopColor="#455CE9" />
+              <stop offset="100%" stopColor="#7C3AED" />
+            </linearGradient>
+          </defs>
+          <rect x="18" y="24" width="84" height="84" rx="22" fill="#1E1B4B" />
+          <rect x="18" y="16" width="84" height="84" rx="22" fill="url(#ag-g)" stroke="white" strokeOpacity="0.35" strokeWidth="2" />
+          <path d="M60 32L84 78H70L60 58L50 78H36L60 32Z" fill="white" />
+          <circle cx="60" cy="76" r="5" fill="#93C5FD" />
+        </svg>
+      );
+
+    case "claude":
+      return (
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+          <defs>
+            <linearGradient id="cl-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#F29B7B" />
+              <stop offset="100%" stopColor="#C96442" />
+            </linearGradient>
+          </defs>
+          <rect x="18" y="24" width="84" height="84" rx="22" fill="#7C2D12" />
+          <rect x="18" y="16" width="84" height="84" rx="22" fill="url(#cl-g)" stroke="white" strokeOpacity="0.35" strokeWidth="2" />
+          <g stroke="white" strokeWidth="5.5" strokeLinecap="round">
+            <line x1="60" y1="32" x2="60" y2="84" />
+            <line x1="34" y1="58" x2="86" y2="58" />
+            <line x1="42" y1="40" x2="78" y2="76" />
+            <line x1="78" y1="40" x2="42" y2="76" />
+          </g>
+        </svg>
+      );
+
+    case "codex":
+      return (
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+          <defs>
+            <linearGradient id="cx-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#34D399" />
+              <stop offset="100%" stopColor="#0D9488" />
+            </linearGradient>
+          </defs>
+          <rect x="18" y="24" width="84" height="84" rx="22" fill="#064E3B" />
+          <rect x="18" y="16" width="84" height="84" rx="22" fill="url(#cx-g)" stroke="white" strokeOpacity="0.35" strokeWidth="2" />
+          <path d="M48 44L34 58L48 72" fill="none" stroke="white" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M72 44L86 58L72 72" fill="none" stroke="white" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="64" y1="40" x2="56" y2="76" stroke="white" strokeWidth="5.5" strokeLinecap="round" />
+        </svg>
+      );
+
     case "docker":
       return (
-        <svg viewBox="0 0 120 120" className="h-[72px] w-[72px] sm:h-[84px] sm:w-[84px]">
+        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
           <defs>
             <linearGradient id="doc-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#60A5FA" />
@@ -344,7 +398,7 @@ export default function SlidingImages() {
       {/* Single Horizontal Row */}
       <motion.div
         style={{ x: x1 }}
-        className="relative flex w-full flex-nowrap items-center justify-center gap-2.5 px-4 sm:gap-4"
+        className="relative flex w-full flex-nowrap items-center justify-center gap-2 px-4 sm:gap-3"
       >
         {allTech.map((item) => (
           <TechTile key={item.name} item={item} />
