@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Lock } from "lucide-react";
 import { ProjectItem } from "@/data/portfolio";
 import Header from "./Header";
 import RoundedButton from "./RoundedButton";
@@ -189,7 +189,7 @@ export default function ProjectDetailClient({
                   Year
                 </p>
                 <p className="mt-3 text-base font-normal">{project.year}</p>
-                {cs?.githubUrl && (
+                {cs?.githubUrl ? (
                   <a
                     href={cs.githubUrl}
                     target="_blank"
@@ -199,7 +199,12 @@ export default function ProjectDetailClient({
                     <span>GitHub Repo</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                )}
+                ) : cs?.isPrivateRepo ? (
+                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-neutral-100 px-3.5 py-1.5 text-xs font-medium text-neutral-600">
+                    <Lock className="h-3 w-3" />
+                    <span>Private Client Repo</span>
+                  </span>
+                ) : null}
               </div>
 
               {(cs?.liveUrl || cs?.behanceUrl) && (

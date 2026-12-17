@@ -15,6 +15,7 @@ export interface ProjectCaseStudy {
   behanceUrl?: string;
   liveUrl?: string;
   githubUrl?: string;
+  isPrivateRepo?: boolean;
   galleryImages?: { src: string; caption: string }[];
   fullCaseStudyImage?: string;
   fullCaseStudyWidth?: number;
@@ -317,7 +318,7 @@ export const portfolioData = {
           { value: "Razorpay", label: "Online OPD Pay" },
         ],
         liveUrl: "https://www.swarajhospital.in/",
-        githubUrl: "https://github.com/dev-complies/swarajhospital",
+        isPrivateRepo: true,
         galleryImages: [
           {
             src: "/images/swaraj-hero.png",
