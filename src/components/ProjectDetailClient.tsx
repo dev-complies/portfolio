@@ -165,18 +165,41 @@ function MacBookMockup({
   );
 }
 
+function SageDomeTransition({ color }: { color: string }) {
+  const domeRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: domeProgress } = useScroll({
+    target: domeRef,
+    offset: ["start end", "end end"],
+  });
+  const domeHeight = useTransform(domeProgress, [0, 0.9], [40, 0]);
+
+  return (
+    <motion.div
+      ref={domeRef}
+      style={{ height: domeHeight }}
+      className="relative w-full overflow-visible"
+    >
+      <div
+        style={{ backgroundColor: color }}
+        className="absolute -left-[10%] z-10 h-[1550%] w-[120%] rounded-b-[50%] shadow-[0px_60px_50px_rgba(0,0,0,0.748)]"
+      />
+    </motion.div>
+  );
+}
+
 function TwiceProjectShowcase({
   showcase,
   title,
+  showBottomDome = true,
 }: {
   showcase: NonNullable<NonNullable<ProjectItem["caseStudy"]>["twiceShowcase"]>;
   title: string;
+  showBottomDome?: boolean;
 }) {
   const [screenIndex, setScreenIndex] = useState(0);
   const [interactiveLive, setInteractiveLive] = useState(false);
   const [zoomedMobile, setZoomedMobile] = useState<string | null>(null);
   const mobileRowRef = useRef<HTMLDivElement>(null);
-  const domeRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress: mobileProgress } = useScroll({
     target: mobileRowRef,
@@ -184,12 +207,6 @@ function TwiceProjectShowcase({
   });
   const middleMobileY = useTransform(mobileProgress, [0, 1], [40, -40]);
   const sideMobileY = useTransform(mobileProgress, [0, 1], [-20, 20]);
-
-  const { scrollYProgress: domeProgress } = useScroll({
-    target: domeRef,
-    offset: ["start end", "end end"],
-  });
-  const domeHeight = useTransform(domeProgress, [0, 0.9], [40, 0]);
 
   useEffect(() => {
     if (interactiveLive) return;
@@ -381,16 +398,7 @@ function TwiceProjectShowcase({
       </AnimatePresence>
 
       {/* Curved Sage-Gray Dome Transition into Dark Footer */}
-      <motion.div
-        ref={domeRef}
-        style={{ height: domeHeight }}
-        className="relative w-full overflow-visible"
-      >
-        <div
-          style={{ backgroundColor: showcase.canvasColor }}
-          className="absolute -left-[10%] z-10 h-[1550%] w-[120%] rounded-b-[50%] shadow-[0px_60px_50px_rgba(0,0,0,0.748)]"
-        />
-      </motion.div>
+      {showBottomDome && <SageDomeTransition color={showcase.canvasColor} />}
     </div>
   );
 }
@@ -688,9 +696,18 @@ export default function ProjectDetailClient({
           )}
         </section>
 
+        {/* Twice-Style Multi-Screen & MacBook Showcase (before text when swarajDetails is present) */}
+        {cs?.twiceShowcase && (
+          <TwiceProjectShowcase
+            showcase={cs.twiceShowcase}
+            title={project.title}
+            showBottomDome={!cs.swarajDetails}
+          />
+        )}
+
         {/* Structured Client Project Details (Swaraj Hospital) */}
         {cs?.swarajDetails && (
-          <section className="px-6 pb-24 sm:px-12 md:px-24 lg:px-36">
+          <section className="px-6 pt-20 pb-12 sm:px-12 sm:pt-24 md:px-24 lg:px-36">
             <div className="mx-auto flex max-w-[1300px] flex-col gap-16">
               {/* Project Overview */}
               <div className="border-t border-neutral-300 pt-12">
@@ -802,82 +819,8 @@ export default function ProjectDetailClient({
           </section>
         )}
 
-        {/* Twice-Style Multi-Screen & MacBook Showcase */}
-        {cs?.twiceShowcase && (
-          <TwiceProjectShowcase
-            showcase={cs.twiceShowcase}
-            title={project.title}
-          />
-        )}
-
-        {/* Fallback Structured Case Study Deep Dive */}
-        {cs && !cs.fullCaseStudyImage && !cs.twiceShowcase && (
-          <section className="px-6 pb-24 sm:px-12 md:px-24 lg:px-36">
-            <div className="mx-auto flex max-w-[1300px] flex-col gap-20">
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
-                {cs.metrics.map((m) => (
-                  <div
-                    key={m.label}
-                    className="rounded-2xl bg-[#141516] p-6 text-white sm:p-8"
-                  >
-                    <p className="text-3xl font-normal tracking-tight sm:text-4xl">
-                      {m.value}
-                    </p>
-                    <p className="mt-2 text-xs tracking-wide text-neutral-400 uppercase">
-                      {m.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid gap-10 border-t border-neutral-300 pt-14 lg:grid-cols-2 lg:gap-16">
-                <div>
-                  <p className="text-xs tracking-widest text-[#C94A38] uppercase">
-                    01 / The Problem
-                  </p>
-                  <p className="mt-4 text-base leading-relaxed font-light text-neutral-600">
-                    {cs.problem}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs tracking-widest text-[#455CE9] uppercase">
-                    02 / Core Reframe
-                  </p>
-                  <p className="mt-4 text-base leading-relaxed font-normal text-[#1c1d20]">
-                    &ldquo;{cs.insight}&rdquo;
-                  </p>
-                </div>
-              </div>
-
-              <div className="border-t border-neutral-300 pt-14">
-                <p className="text-xs tracking-widest text-neutral-500 uppercase">
-                  03 / Key Solutions
-                </p>
-                <div className="mt-8 grid gap-6 md:grid-cols-3">
-                  {cs.solutions.map((sol, i) => (
-                    <div
-                      key={sol}
-                      className="flex flex-col justify-between gap-4 rounded-2xl border border-neutral-200 bg-[#fafafa] p-6"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs text-neutral-400">
-                          0{i + 1}
-                        </span>
-                        <CheckCircle2 className="h-4 w-4 text-[#455CE9]" />
-                      </div>
-                      <p className="text-sm leading-relaxed font-light text-neutral-700 sm:text-base">
-                        {sol}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Closing Visual Banner + Animated Curved Footer Dome (when not twiceShowcase) */}
-        {!cs?.twiceShowcase && (
+        {/* Closing Visual Banner + Animated Curved Footer Dome */}
+        {(!cs?.twiceShowcase || cs?.swarajDetails) && (
           <CurvedFooterDome
             footerBannerImage={cs?.footerBannerImage}
             title={project.title}
