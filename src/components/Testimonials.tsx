@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
+import { Briefcase, GraduationCap } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import Magnetic from "./Magnetic";
 
@@ -76,6 +76,28 @@ export default function Testimonials() {
                   </p>
                 </motion.div>
               ))}
+            </div>
+          </div>
+
+          {/* Education Row */}
+          <div className="mt-12 flex flex-col justify-between gap-6 border-t border-neutral-200 pt-10 lg:flex-row lg:items-center">
+            <div className="flex items-center gap-3 text-xs tracking-widest text-neutral-500 uppercase">
+              <GraduationCap className="h-4 w-4 stroke-[1.75] text-[#455CE9]" />
+              <span>Education</span>
+            </div>
+
+            <div className="flex flex-col gap-1.5 lg:w-[740px]">
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="text-lg font-normal tracking-tight text-[#1c1d20] sm:text-xl">
+                  {portfolioData.education.degree}
+                </h3>
+                <span className="rounded-full border border-neutral-300 px-3 py-0.5 text-xs text-neutral-600">
+                  {portfolioData.education.period}
+                </span>
+              </div>
+              <p className="text-sm font-light text-neutral-600 sm:text-base">
+                {portfolioData.education.institution}
+              </p>
             </div>
           </div>
         </div>

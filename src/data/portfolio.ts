@@ -138,6 +138,12 @@ export const portfolioData = {
     editionYear: "2026 © Edition",
   },
 
+  education: {
+    degree: "B.Tech in Electronics & Computer Engineering (ECM)",
+    institution: "Jaypee Institute of Information Technology (JIIT), Noida",
+    period: "2nd Year · Expected 2029",
+  },
+
   experienceTimeline: [
     {
       period: "Present",
