@@ -17,6 +17,7 @@ import Footer from "./Footer";
 function ScaledLiveIframe({ src, title }: { src: string; title: string }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.7);
+  const [isUnlocked, setIsUnlocked] = useState(false);
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -31,7 +32,11 @@ function ScaledLiveIframe({ src, title }: { src: string; title: string }) {
   }, []);
 
   return (
-    <div ref={wrapperRef} className="relative h-full w-full overflow-hidden bg-white">
+    <div
+      ref={wrapperRef}
+      onMouseLeave={() => setIsUnlocked(false)}
+      className="relative h-full w-full overflow-hidden bg-white"
+    >
       <iframe
         src={src}
         title={title}
@@ -41,8 +46,21 @@ function ScaledLiveIframe({ src, title }: { src: string; title: string }) {
           transform: `scale(${scale})`,
           transformOrigin: "top left",
         }}
-        className="border-0 bg-white"
+        className={`border-0 bg-white ${
+          isUnlocked ? "pointer-events-auto" : "pointer-events-none"
+        }`}
       />
+      {!isUnlocked && (
+        <button
+          type="button"
+          onClick={() => setIsUnlocked(true)}
+          className="absolute inset-0 z-10 flex cursor-pointer items-end justify-center bg-transparent pb-4"
+        >
+          <span className="rounded-full bg-[#141516]/80 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-sm transition-transform hover:scale-105">
+            Click inside to scroll &amp; interact
+          </span>
+        </button>
+      )}
     </div>
   );
 }
