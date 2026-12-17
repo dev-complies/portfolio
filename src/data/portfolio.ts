@@ -22,10 +22,21 @@ export interface ProjectCaseStudy {
     canvasColor: string;
     liveIframeUrl: string;
     macbook1Screens: string[];
-    framelessScreen: string;
-    fullBleedScreen: string;
-    macbook2Screen: string;
+    framelessScreen?: string;
+    fullBleedScreen?: string;
+    macbook2Screen?: string;
     mobileScreens: string[];
+  };
+  swarajDetails?: {
+    tags: string[];
+    overview: string;
+    challenge: string;
+    solution: string;
+    keyFeatures: string[];
+    featuresLink: { label: string; href: string };
+    designPhilosophy: string;
+    details: { label: string; value: string; href?: string }[];
+    confidentialityNote: string;
   };
   fullCaseStudyImage?: string;
   fullCaseStudyWidth?: number;
@@ -174,36 +185,72 @@ export const portfolioData = {
       href: "https://www.swarajhospital.in/",
       caseStudy: {
         subtitle:
-          "End-to-end hospital platform & OPD booking system for Swaraj Hospital and Research Institute (NABH Pre-accredited, Balangir).",
-        role: "Full Stack Developer & UI/UX Designer",
-        duration: "Production Web App & Admin CMS",
+          "Developed a patient-centric healthcare platform for Swaraj Hospital, enabling patients to discover specialists, explore medical departments, book OPD appointments and manage their bookings through a unified digital experience.",
+        role: "Healthcare Website & Online OPD Booking Platform",
+        duration: "Commercial Web Application · Live",
         tools: [
-          "React 19",
-          "TypeScript",
-          "Tailwind CSS",
-          "Node.js & Express",
-          "Prisma & PostgreSQL",
-          "Twilio OTP",
-          "Razorpay",
+          "Healthcare",
+          "Web Development",
+          "Client Project",
+          "Live",
         ],
         problem:
-          "Patients needed a trustworthy digital front door to explore 12+ medical specialties, check live doctor schedules, and book OPD appointments online without phone queues or fragmented information.",
+          "The primary challenge was organizing extensive medical information, multiple departments, doctor profiles and appointment workflows into an intuitive interface accessible to users of different age groups and levels of digital literacy.",
         insight:
-          "Healthcare software has to feel calm, credible, and effortless—combining transparent clinical trust (NABH credentials, ICU/NICU comparisons) with a frictionless SMS OTP and Razorpay booking flow.",
+          "A centralized healthcare platform that brings together specialist discovery, department information and appointment booking within a consistent, patient-friendly interface.",
         solutions: [
-          "Multi-Step OPD Booking: Twilio SMS OTP verification, patient profile management, live doctor schedule selection, and Razorpay payment verification.",
-          "Editorial Clinical Interface: Sticky-stacking sections, 12 specialty detail routes, 9 diagnostic showcases, and a transparent Swaraj vs. Local Hospitals comparison.",
-          "JWT-Protected Admin CMS: Dedicated /admin dashboard to manage OPD bookings, leads, doctor schedules, specializations, and published health articles.",
+          "Online OPD appointment booking & appointment history management",
+          "Doctor profiles, specialist discovery & dedicated medical specialty pages",
+          "Callback scheduling, healthcare articles, careers & maternity services integration",
         ],
         metrics: [
-          { value: "12+", label: "Medical Specialties" },
-          { value: "9", label: "Diagnostic Units" },
-          { value: "Twilio", label: "SMS OTP Auth" },
-          { value: "Razorpay", label: "Online OPD Pay" },
+          { value: "Swaraj", label: "Hospital" },
+          { value: "Healthcare", label: "Industry" },
+          { value: "Live", label: "In Production" },
+          { value: "Private", label: "Source Code" },
         ],
         liveUrl: "https://www.swarajhospital.in/",
         isPrivateRepo: true,
         heroLogo3D: "/images/swaraj-logo.png",
+        swarajDetails: {
+          tags: ["Healthcare", "Web Development", "Client Project", "Live"],
+          overview:
+            "Swaraj Hospital is a healthcare website developed to bridge the gap between patients and hospital services. The project focuses on simplifying appointment booking, improving access to medical information and establishing a professional digital presence for the hospital.",
+          challenge:
+            "The primary challenge was organizing extensive medical information, multiple departments, doctor profiles and appointment workflows into an intuitive interface accessible to users of different age groups and levels of digital literacy.",
+          solution:
+            "A centralized healthcare platform that brings together specialist discovery, department information and appointment booking within a consistent, patient-friendly interface.",
+          keyFeatures: [
+            "Online OPD appointment booking",
+            "Doctor profiles and specialist discovery",
+            "Dedicated medical specialty pages",
+            "Appointment history and management",
+            "Callback scheduling",
+            "Healthcare articles and blogs",
+            "Careers and recruitment section",
+            "Maternity services integration",
+          ],
+          featuresLink: {
+            label: "Advanced Healthcare & OPD Booking",
+            href: "https://www.swarajhospital.in/my-appointments",
+          },
+          designPhilosophy:
+            "The visual identity combines deep blue and medical green with clean typography, structured layouts and clear calls to action to establish trust and make healthcare information easier to navigate.",
+          details: [
+            { label: "Client", value: "Swaraj Hospital" },
+            { label: "Industry", value: "Healthcare" },
+            { label: "Project Type", value: "Commercial Web Application" },
+            { label: "Status", value: "Live in Production" },
+            { label: "Source Code", value: "Private" },
+            {
+              label: "Website",
+              value: "swarajhospital.in",
+              href: "https://www.swarajhospital.in/",
+            },
+          ],
+          confidentialityNote:
+            "Source code is private to maintain client confidentiality.",
+        },
         twiceShowcase: {
           canvasColor: "#C0CAC9",
           liveIframeUrl: "https://www.swarajhospital.in/",
@@ -214,25 +261,12 @@ export const portfolioData = {
             "/images/swaraj-comparison.png",
             "/images/swaraj-diagnostics.png",
           ],
-          framelessScreen: "/images/swaraj-doctors.png",
-          fullBleedScreen: "/images/swaraj-comparison.png",
-          macbook2Screen: "/images/swaraj-specialties.png",
           mobileScreens: [
             "/images/swaraj-mobile-hero.png",
             "/images/swaraj-mobile-doctors.png",
             "/images/swaraj-mobile-doctors.png",
           ],
         },
-        galleryImages: [
-          {
-            src: "/images/swaraj-hero.png",
-            caption: "Hero & Multispeciality Introduction — NABH Pre-accredited Care",
-          },
-          {
-            src: "/images/swaraj-specialties.png",
-            caption: "12+ Medical Specialities Carousel & Interactive Department Cards",
-          },
-        ],
       },
     },
     {

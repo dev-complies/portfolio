@@ -262,45 +262,51 @@ function TwiceProjectShowcase({
         </MacBookMockup>
       </div>
 
-      {/* 2. Frameless Screen Capture (Doctors Directory & Filters) */}
-      <div className="px-6 pb-20 sm:px-16 sm:pb-28 md:px-28">
-        <div className="mx-auto max-w-[1060px] overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.16)]">
-          <Image
-            src={showcase.framelessScreen}
-            alt={`${title} doctors directory`}
-            width={1440}
-            height={900}
-            className="h-auto w-full"
-          />
-        </div>
-      </div>
-
-      {/* 3. Full-Bleed Dark-Scrim Showcase Band */}
-      <div className="relative my-8 w-full overflow-hidden">
-        <div className="relative aspect-[16/9] max-h-[620px] w-full">
-          <Image
-            src={showcase.fullBleedScreen}
-            alt={`${title} clinical comparison`}
-            fill
-            className="object-cover object-top"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-[#0B0C0F]/20" />
-        </div>
-      </div>
-
-      {/* 4. Second MacBook Pro 16" Mockup — Specialities & Care */}
-      <div className="px-6 pt-20 pb-20 sm:px-12 sm:pt-28 sm:pb-28 md:px-20">
-        <MacBookMockup>
-          <div className="relative h-full w-full">
+      {/* 2. Frameless Screen Capture (optional) */}
+      {showcase.framelessScreen && (
+        <div className="px-6 pb-20 sm:px-16 sm:pb-28 md:px-28">
+          <div className="mx-auto max-w-[1060px] overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.16)]">
             <Image
-              src={showcase.macbook2Screen}
-              alt={`${title} specialities`}
+              src={showcase.framelessScreen}
+              alt={`${title} doctors directory`}
+              width={1440}
+              height={900}
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* 3. Full-Bleed Dark-Scrim Showcase Band (optional) */}
+      {showcase.fullBleedScreen && (
+        <div className="relative my-8 w-full overflow-hidden">
+          <div className="relative aspect-[16/9] max-h-[620px] w-full">
+            <Image
+              src={showcase.fullBleedScreen}
+              alt={`${title} clinical comparison`}
               fill
               className="object-cover object-top"
             />
+            <div className="pointer-events-none absolute inset-0 bg-[#0B0C0F]/20" />
           </div>
-        </MacBookMockup>
-      </div>
+        </div>
+      )}
+
+      {/* 4. Second MacBook Pro 16" Mockup (optional) */}
+      {showcase.macbook2Screen && (
+        <div className="px-6 pt-20 pb-20 sm:px-12 sm:pt-28 sm:pb-28 md:px-20">
+          <MacBookMockup>
+            <div className="relative h-full w-full">
+              <Image
+                src={showcase.macbook2Screen}
+                alt={`${title} specialities`}
+                fill
+                className="object-cover object-top"
+              />
+            </div>
+          </MacBookMockup>
+        </div>
+      )}
 
       {/* 5. 3-Column Scalable & Staggered Mobile Showcase (Center = Live Interactive iPhone) */}
       <div
@@ -681,6 +687,120 @@ export default function ProjectDetailClient({
             </div>
           )}
         </section>
+
+        {/* Structured Client Project Details (Swaraj Hospital) */}
+        {cs?.swarajDetails && (
+          <section className="px-6 pb-24 sm:px-12 md:px-24 lg:px-36">
+            <div className="mx-auto flex max-w-[1300px] flex-col gap-16">
+              {/* Project Overview */}
+              <div className="border-t border-neutral-300 pt-12">
+                <p className="text-xs tracking-widest text-neutral-400 uppercase">
+                  Project Overview
+                </p>
+                <p className="mt-4 max-w-[920px] text-xl leading-relaxed font-normal tracking-tight text-[#1c1d20] sm:text-2xl">
+                  {cs.swarajDetails.overview}
+                </p>
+              </div>
+
+              {/* Challenge & Solution */}
+              <div className="grid gap-10 border-t border-neutral-300 pt-12 lg:grid-cols-2 lg:gap-16">
+                <div>
+                  <p className="text-xs tracking-widest text-neutral-400 uppercase">
+                    The Challenge
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed font-light text-neutral-700">
+                    {cs.swarajDetails.challenge}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs tracking-widest text-[#455CE9] uppercase">
+                    The Solution
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed font-light text-neutral-700">
+                    {cs.swarajDetails.solution}
+                  </p>
+                </div>
+              </div>
+
+              {/* Key Features & Design Philosophy */}
+              <div className="grid gap-10 border-t border-neutral-300 pt-12 lg:grid-cols-2 lg:gap-16">
+                <div>
+                  <p className="text-xs tracking-widest text-neutral-400 uppercase">
+                    Key Features
+                  </p>
+                  <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                    {cs.swarajDetails.keyFeatures.map((feat) => (
+                      <li
+                        key={feat}
+                        className="flex items-start gap-2.5 text-sm font-light text-neutral-700"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#455CE9]" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={cs.swarajDetails.featuresLink.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-4 py-2 text-xs font-medium text-[#1c1d20] transition-colors hover:border-[#455CE9] hover:bg-[#455CE9] hover:text-white"
+                  >
+                    <span>{cs.swarajDetails.featuresLink.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+
+                <div>
+                  <p className="text-xs tracking-widest text-neutral-400 uppercase">
+                    Design Philosophy
+                  </p>
+                  <p className="mt-4 text-base leading-relaxed font-light text-neutral-700">
+                    {cs.swarajDetails.designPhilosophy}
+                  </p>
+                </div>
+              </div>
+
+              {/* Project Details Table */}
+              <div className="border-t border-neutral-300 pt-12">
+                <p className="mb-6 text-xs tracking-widest text-neutral-400 uppercase">
+                  Project Details
+                </p>
+                <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#fafafa]">
+                  {cs.swarajDetails.details.map((row, i) => (
+                    <div
+                      key={row.label}
+                      className={`flex flex-col justify-between gap-1 px-6 py-4 sm:flex-row sm:items-center ${
+                        i !== 0 ? "border-t border-neutral-200" : ""
+                      }`}
+                    >
+                      <span className="text-xs tracking-wider text-neutral-500 uppercase">
+                        {row.label}
+                      </span>
+                      {row.href ? (
+                        <a
+                          href={row.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-sm font-medium text-[#455CE9] hover:underline"
+                        >
+                          <span>{row.value}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span className="text-sm font-medium text-[#1c1d20]">
+                          {row.value}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-neutral-500">
+                  {cs.swarajDetails.confidentialityNote}
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Twice-Style Multi-Screen & MacBook Showcase */}
         {cs?.twiceShowcase && (
