@@ -127,7 +127,7 @@ export default function Description({
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#1c1d20] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#455CE9]"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  <span>Download CV</span>
+                  <span>Download Resume</span>
                 </a>
               </Magnetic>
             </div>
