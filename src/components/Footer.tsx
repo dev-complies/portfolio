@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownLeft, ArrowUpRight, Download } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import Magnetic from "./Magnetic";
 import RoundedButton from "./RoundedButton";
@@ -142,17 +142,7 @@ export default function Footer() {
             className="!border-neutral-600 !px-8 !py-5 text-sm font-normal text-white sm:text-base"
           >
             <span className="inline-flex items-center gap-1.5">
-              View Resume <ArrowUpRight className="h-4 w-4" />
-            </span>
-          </RoundedButton>
-          <RoundedButton
-            href={resumeUrl}
-            download="Dev-Maheshwari-Resume.pdf"
-            backgroundColor="#455CE9"
-            className="!border-neutral-600 !px-8 !py-5 text-sm font-normal text-white sm:text-base"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <Download className="h-4 w-4" /> Download Resume
+              Resume <ArrowUpRight className="h-4 w-4" />
             </span>
           </RoundedButton>
         </div>

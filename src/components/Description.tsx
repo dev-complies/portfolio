@@ -4,7 +4,7 @@ import React, { useLayoutEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import RoundedButton from "./RoundedButton";
 import Magnetic from "./Magnetic";
@@ -108,26 +108,16 @@ export default function Description({
             <p className="text-base leading-relaxed font-light text-neutral-700">
               {portfolioData.personal.aboutSubtext}
             </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div>
               <Magnetic strength={0.25}>
                 <a
                   href={portfolioData.personal.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-4 py-2 text-xs font-medium text-[#1c1d20] transition-colors hover:border-[#455CE9] hover:bg-[#455CE9] hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-5 py-2.5 text-xs font-medium text-[#1c1d20] transition-colors hover:border-[#455CE9] hover:bg-[#455CE9] hover:text-white"
                 >
-                  <span>View Resume</span>
+                  <span>Resume</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </Magnetic>
-              <Magnetic strength={0.25}>
-                <a
-                  href={portfolioData.personal.resumeUrl}
-                  download="Dev-Maheshwari-Resume.pdf"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1c1d20] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#455CE9]"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Download Resume</span>
                 </a>
               </Magnetic>
             </div>
