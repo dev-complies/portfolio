@@ -367,6 +367,266 @@ function PageTransitionCurtain({
   );
 }
 
+function SwarajCaseStudyContent({
+  details,
+}: {
+  details: NonNullable<NonNullable<ProjectItem["caseStudy"]>["swarajDetails"]>;
+}) {
+  const [activeRoleIdx, setActiveRoleIdx] = useState(0);
+  const activeInterface = details.interfaces[activeRoleIdx];
+
+  return (
+    <section className="px-6 pt-20 pb-20 sm:px-12 sm:pt-24 sm:pb-24 md:px-24 lg:px-36">
+      <div className="mx-auto flex max-w-[1300px] flex-col gap-12">
+        {/* 01 & 02: High-Contrast Overview + Problem Bento */}
+        <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-10%" }}
+            transition={{ duration: 0.45 }}
+            className="relative overflow-hidden rounded-3xl bg-[#141516] p-8 text-white sm:p-10"
+          >
+            <div className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#455CE9]/20 blur-[80px]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] tracking-widest text-neutral-300 uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#455CE9]" />
+              01 · Project Overview
+            </span>
+            <h2 className="mt-5 text-2xl font-normal tracking-tight sm:text-3xl">
+              One Unified Digital Ecosystem
+            </h2>
+            <p className="mt-4 text-base leading-relaxed font-light text-neutral-300">
+              {details.overview}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {details.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-neutral-300"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-10%" }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="flex flex-col justify-between rounded-3xl border border-neutral-200 bg-[#FAF9F6] p-8 sm:p-10"
+          >
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-3 py-1 text-[11px] tracking-widest text-neutral-600 uppercase">
+                02 · The Challenge
+              </span>
+              <h3 className="mt-5 text-2xl font-normal tracking-tight text-[#1c1d20]">
+                Replacing Disconnected Workflows
+              </h3>
+              <p className="mt-4 text-base leading-relaxed font-light text-neutral-600">
+                {details.problem}
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-neutral-200 pt-5 text-xs text-neutral-500">
+              <span className="rounded-full bg-white px-3 py-1 font-medium text-[#1c1d20] shadow-xs">
+                OPD Booking
+              </span>
+              <span>+</span>
+              <span className="rounded-full bg-white px-3 py-1 font-medium text-[#1c1d20] shadow-xs">
+                Doctor Directory
+              </span>
+              <span>+</span>
+              <span className="rounded-full bg-white px-3 py-1 font-medium text-[#1c1d20] shadow-xs">
+                Hospital CMS
+              </span>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* 03 & 04: Interactive Multi-Role Architecture Explorer */}
+        <div className="rounded-3xl border border-neutral-200 bg-white p-6 shadow-xs sm:p-10">
+          <div className="flex flex-col justify-between gap-6 border-b border-neutral-200 pb-8 lg:flex-row lg:items-end">
+            <div>
+              <p className="text-xs tracking-widest text-[#455CE9] uppercase">
+                03 &amp; 04 · Interactive Role Architecture
+              </p>
+              <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#1c1d20] sm:text-3xl">
+                Three Interconnected Interfaces
+              </h2>
+              <p className="mt-2 max-w-[620px] text-sm font-light text-neutral-600 sm:text-base">
+                {details.solutionIntro}
+              </p>
+            </div>
+
+            {/* Interactive Role Switcher Pills */}
+            <div className="flex flex-wrap gap-2 rounded-2xl bg-neutral-100 p-1.5">
+              {details.interfaces.map((iface, idx) => (
+                <button
+                  key={iface.title}
+                  type="button"
+                  onClick={() => setActiveRoleIdx(idx)}
+                  className={`cursor-pointer rounded-xl px-4 py-2 text-xs font-medium transition-all sm:text-sm ${
+                    activeRoleIdx === idx
+                      ? "bg-[#141516] text-white shadow-sm"
+                      : "text-neutral-600 hover:text-[#1c1d20]"
+                  }`}
+                >
+                  {iface.title}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Active Role Details + Live Permission Matrix */}
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.15fr_1fr]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeInterface.title}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="flex flex-col justify-between rounded-2xl bg-[#f7f8fa] p-6 sm:p-8"
+              >
+                <div>
+                  <span className="font-mono text-xs text-[#455CE9]">
+                    INTERFACE 0{activeRoleIdx + 1}
+                  </span>
+                  <h3 className="mt-1 text-2xl font-medium tracking-tight text-[#1c1d20]">
+                    {activeInterface.title}
+                  </h3>
+                  {activeInterface.description && (
+                    <p className="mt-2 text-sm font-light text-neutral-600">
+                      {activeInterface.description}
+                    </p>
+                  )}
+                </div>
+
+                <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                  {activeInterface.items.map((item) => (
+                    <div
+                      key={item}
+                      className="flex items-start gap-2.5 rounded-xl border border-neutral-200/80 bg-white p-3.5 text-sm font-light text-[#1c1d20]"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#455CE9]" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Role-Based Access Matrix */}
+            <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+              <div className="grid grid-cols-[1fr_80px_100px] bg-[#141516] px-5 py-3.5 text-[11px] font-medium tracking-wider text-white uppercase">
+                <span>Module Access</span>
+                <span className="text-center">Admin</span>
+                <span className="text-center">Super Admin</span>
+              </div>
+              {details.roleMatrix.map((row, i) => {
+                const highlightAdmin = activeRoleIdx === 1 && row.admin;
+                const highlightSuper = activeRoleIdx === 2 && row.superAdmin;
+                return (
+                  <div
+                    key={row.feature}
+                    className={`grid grid-cols-[1fr_80px_100px] items-center px-5 py-3.5 text-sm transition-colors ${
+                      i !== 0 ? "border-t border-neutral-200" : ""
+                    } ${
+                      highlightAdmin || highlightSuper
+                        ? "bg-[#455CE9]/5"
+                        : "bg-white"
+                    }`}
+                  >
+                    <span className="font-normal text-[#1c1d20]">
+                      {row.feature}
+                    </span>
+                    <span className="text-center font-semibold">
+                      {row.admin ? (
+                        <span className="text-[#455CE9]">✓</span>
+                      ) : (
+                        <span className="text-neutral-300">—</span>
+                      )}
+                    </span>
+                    <span className="text-center font-semibold text-[#455CE9]">
+                      {row.superAdmin ? "✓" : "—"}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* 05. Project Highlights Strip */}
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+          {details.highlights.map((h, idx) => (
+            <div
+              key={h.label}
+              className={`rounded-2xl p-6 ${
+                idx === 0 || idx === 4
+                  ? "bg-[#141516] text-white"
+                  : "border border-neutral-200 bg-[#FAF9F6] text-[#1c1d20]"
+              }`}
+            >
+              <p className="text-3xl font-normal tracking-tight">{h.value}</p>
+              <p
+                className={`mt-1.5 text-xs ${
+                  idx === 0 || idx === 4
+                    ? "text-neutral-400"
+                    : "text-neutral-600"
+                }`}
+              >
+                {h.label}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* 06. Project Passport */}
+        <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-6 sm:p-8">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs tracking-widest text-neutral-500 uppercase">
+              06 · Project Information
+            </p>
+            <p className="text-xs text-neutral-500">
+              {details.confidentialityNote}
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {details.details.map((row) => (
+              <div
+                key={row.label}
+                className="rounded-2xl border border-neutral-200/80 bg-white p-4"
+              >
+                <p className="text-[11px] tracking-wider text-neutral-400 uppercase">
+                  {row.label}
+                </p>
+                {row.href ? (
+                  <a
+                    href={row.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-[#455CE9] hover:underline"
+                  >
+                    <span>{row.value}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  <p className="mt-1 text-sm font-medium text-[#1c1d20]">
+                    {row.value}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function CurvedFooterDome({
   footerBannerImage,
   title,
@@ -604,171 +864,7 @@ export default function ProjectDetailClient({
 
         {/* 3. Structured Client Project Details (Swaraj Hospital 01–06) */}
         {cs?.swarajDetails && (
-          <section className="px-6 pt-20 pb-20 sm:px-12 sm:pt-24 sm:pb-24 md:px-24 lg:px-36">
-            <div className="mx-auto flex max-w-[1300px] flex-col gap-16">
-              {/* 01. Project Overview */}
-              <div className="border-t border-neutral-300 pt-12">
-                <p className="text-xs tracking-widest text-[#455CE9] uppercase">
-                  01. Project Overview
-                </p>
-                <p className="mt-4 max-w-[960px] text-xl leading-relaxed font-normal tracking-tight text-[#1c1d20] sm:text-2xl">
-                  {cs.swarajDetails.overview}
-                </p>
-              </div>
-
-              {/* 02. The Problem */}
-              <div className="border-t border-neutral-300 pt-12">
-                <p className="text-xs tracking-widest text-neutral-400 uppercase">
-                  02. The Problem
-                </p>
-                <p className="mt-4 max-w-[920px] text-base leading-relaxed font-light text-neutral-700 sm:text-lg">
-                  {cs.swarajDetails.problem}
-                </p>
-              </div>
-
-              {/* 03. The Solution (3 Interconnected Interfaces) */}
-              <div className="border-t border-neutral-300 pt-12">
-                <p className="text-xs tracking-widest text-[#455CE9] uppercase">
-                  03. The Solution
-                </p>
-                <p className="mt-3 max-w-[820px] text-lg font-normal text-[#1c1d20]">
-                  {cs.swarajDetails.solutionIntro}
-                </p>
-
-                <div className="mt-8 grid gap-6 lg:grid-cols-3">
-                  {cs.swarajDetails.interfaces.map((iface, idx) => (
-                    <div
-                      key={iface.title}
-                      className="flex flex-col justify-between gap-5 rounded-2xl border border-neutral-200 bg-[#fafafa] p-6"
-                    >
-                      <div>
-                        <span className="font-mono text-xs text-[#455CE9]">
-                          0{idx + 1}
-                        </span>
-                        <h3 className="mt-1 text-xl font-medium tracking-tight text-[#1c1d20]">
-                          {iface.title}
-                        </h3>
-                        {iface.description && (
-                          <p className="mt-2 text-sm font-light text-neutral-600">
-                            {iface.description}
-                          </p>
-                        )}
-                      </div>
-
-                      <ul className="flex flex-col gap-2 border-t border-neutral-200 pt-4">
-                        {iface.items.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-sm font-light text-neutral-700"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#455CE9]" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 04. Role-Based Feature Distribution */}
-              <div className="border-t border-neutral-300 pt-12">
-                <p className="mb-6 text-xs tracking-widest text-neutral-400 uppercase">
-                  04. Role-Based Feature Distribution
-                </p>
-                <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-                  <div className="grid grid-cols-[1fr_100px_120px] border-b border-neutral-200 bg-[#141516] px-6 py-4 text-xs font-medium tracking-wider text-white uppercase sm:grid-cols-[1fr_140px_160px]">
-                    <span>Features</span>
-                    <span className="text-center">Admin</span>
-                    <span className="text-center">Super Admin</span>
-                  </div>
-                  {cs.swarajDetails.roleMatrix.map((row, i) => (
-                    <div
-                      key={row.feature}
-                      className={`grid grid-cols-[1fr_100px_120px] items-center px-6 py-4 text-sm sm:grid-cols-[1fr_140px_160px] ${
-                        i !== 0 ? "border-t border-neutral-200" : ""
-                      }`}
-                    >
-                      <span className="font-normal text-[#1c1d20]">
-                        {row.feature}
-                      </span>
-                      <span className="text-center font-medium text-neutral-500">
-                        {row.admin ? (
-                          <span className="text-[#455CE9]">✓</span>
-                        ) : (
-                          "—"
-                        )}
-                      </span>
-                      <span className="text-center font-medium text-[#455CE9]">
-                        {row.superAdmin ? "✓" : "—"}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 05. Project Highlights */}
-              <div className="border-t border-neutral-300 pt-12">
-                <p className="mb-6 text-xs tracking-widest text-neutral-400 uppercase">
-                  05. Project Highlights
-                </p>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-                  {cs.swarajDetails.highlights.map((h) => (
-                    <div
-                      key={h.label}
-                      className="rounded-2xl bg-[#141516] p-5 text-white"
-                    >
-                      <p className="text-2xl font-normal tracking-tight sm:text-3xl">
-                        {h.value}
-                      </p>
-                      <p className="mt-1.5 text-xs text-neutral-400">
-                        {h.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* 06. Project Information */}
-              <div className="border-t border-neutral-300 pt-12">
-                <p className="mb-6 text-xs tracking-widest text-neutral-400 uppercase">
-                  06. Project Information
-                </p>
-                <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#fafafa]">
-                  {cs.swarajDetails.details.map((row, i) => (
-                    <div
-                      key={row.label}
-                      className={`flex flex-col justify-between gap-1 px-6 py-4 sm:flex-row sm:items-center ${
-                        i !== 0 ? "border-t border-neutral-200" : ""
-                      }`}
-                    >
-                      <span className="text-xs tracking-wider text-neutral-500 uppercase">
-                        {row.label}
-                      </span>
-                      {row.href ? (
-                        <a
-                          href={row.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-sm font-medium text-[#455CE9] hover:underline"
-                        >
-                          <span>{row.value}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                      ) : (
-                        <span className="text-sm font-medium text-[#1c1d20]">
-                          {row.value}
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-3 text-xs text-neutral-500">
-                  {cs.swarajDetails.confidentialityNote}
-                </p>
-              </div>
-            </div>
-          </section>
+          <SwarajCaseStudyContent details={cs.swarajDetails} />
         )}
 
         {/* 4. Mobile Screens Showcase + Curved Sage Dome into Dark Footer */}
