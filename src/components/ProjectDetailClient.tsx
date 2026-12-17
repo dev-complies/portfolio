@@ -666,82 +666,137 @@ export default function ProjectDetailClient({
           <LaptopShowcase showcase={cs.twiceShowcase} title={project.title} />
         )}
 
-        {/* 3. Structured Client Project Details (Swaraj Hospital) */}
+        {/* 3. Structured Client Project Details (Swaraj Hospital 01–06) */}
         {cs?.swarajDetails && (
           <section className="px-6 pt-20 pb-20 sm:px-12 sm:pt-24 sm:pb-24 md:px-24 lg:px-36">
             <div className="mx-auto flex max-w-[1300px] flex-col gap-16">
-              {/* Project Overview */}
+              {/* 01. Project Overview */}
               <div className="border-t border-neutral-300 pt-12">
-                <p className="text-xs tracking-widest text-neutral-400 uppercase">
-                  Project Overview
+                <p className="text-xs tracking-widest text-[#455CE9] uppercase">
+                  01. Project Overview
                 </p>
-                <p className="mt-4 max-w-[920px] text-xl leading-relaxed font-normal tracking-tight text-[#1c1d20] sm:text-2xl">
+                <p className="mt-4 max-w-[960px] text-xl leading-relaxed font-normal tracking-tight text-[#1c1d20] sm:text-2xl">
                   {cs.swarajDetails.overview}
                 </p>
               </div>
 
-              {/* Challenge & Solution */}
-              <div className="grid gap-10 border-t border-neutral-300 pt-12 lg:grid-cols-2 lg:gap-16">
-                <div>
-                  <p className="text-xs tracking-widest text-neutral-400 uppercase">
-                    The Challenge
-                  </p>
-                  <p className="mt-4 text-base leading-relaxed font-light text-neutral-700">
-                    {cs.swarajDetails.challenge}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs tracking-widest text-[#455CE9] uppercase">
-                    The Solution
-                  </p>
-                  <p className="mt-4 text-base leading-relaxed font-light text-neutral-700">
-                    {cs.swarajDetails.solution}
-                  </p>
+              {/* 02. The Problem */}
+              <div className="border-t border-neutral-300 pt-12">
+                <p className="text-xs tracking-widest text-neutral-400 uppercase">
+                  02. The Problem
+                </p>
+                <p className="mt-4 max-w-[920px] text-base leading-relaxed font-light text-neutral-700 sm:text-lg">
+                  {cs.swarajDetails.problem}
+                </p>
+              </div>
+
+              {/* 03. The Solution (3 Interconnected Interfaces) */}
+              <div className="border-t border-neutral-300 pt-12">
+                <p className="text-xs tracking-widest text-[#455CE9] uppercase">
+                  03. The Solution
+                </p>
+                <p className="mt-3 max-w-[820px] text-lg font-normal text-[#1c1d20]">
+                  {cs.swarajDetails.solutionIntro}
+                </p>
+
+                <div className="mt-8 grid gap-6 lg:grid-cols-3">
+                  {cs.swarajDetails.interfaces.map((iface, idx) => (
+                    <div
+                      key={iface.title}
+                      className="flex flex-col justify-between gap-5 rounded-2xl border border-neutral-200 bg-[#fafafa] p-6"
+                    >
+                      <div>
+                        <span className="font-mono text-xs text-[#455CE9]">
+                          0{idx + 1}
+                        </span>
+                        <h3 className="mt-1 text-xl font-medium tracking-tight text-[#1c1d20]">
+                          {iface.title}
+                        </h3>
+                        {iface.description && (
+                          <p className="mt-2 text-sm font-light text-neutral-600">
+                            {iface.description}
+                          </p>
+                        )}
+                      </div>
+
+                      <ul className="flex flex-col gap-2 border-t border-neutral-200 pt-4">
+                        {iface.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-sm font-light text-neutral-700"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#455CE9]" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Key Features & Design Philosophy */}
-              <div className="grid gap-10 border-t border-neutral-300 pt-12 lg:grid-cols-2 lg:gap-16">
-                <div>
-                  <p className="text-xs tracking-widest text-neutral-400 uppercase">
-                    Key Features
-                  </p>
-                  <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                    {cs.swarajDetails.keyFeatures.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2.5 text-sm font-light text-neutral-700"
-                      >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#455CE9]" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href={cs.swarajDetails.featuresLink.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-4 py-2 text-xs font-medium text-[#1c1d20] transition-colors hover:border-[#455CE9] hover:bg-[#455CE9] hover:text-white"
-                  >
-                    <span>{cs.swarajDetails.featuresLink.label}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-
-                <div>
-                  <p className="text-xs tracking-widest text-neutral-400 uppercase">
-                    Design Philosophy
-                  </p>
-                  <p className="mt-4 text-base leading-relaxed font-light text-neutral-700">
-                    {cs.swarajDetails.designPhilosophy}
-                  </p>
-                </div>
-              </div>
-
-              {/* Project Details Table */}
+              {/* 04. Role-Based Feature Distribution */}
               <div className="border-t border-neutral-300 pt-12">
                 <p className="mb-6 text-xs tracking-widest text-neutral-400 uppercase">
-                  Project Details
+                  04. Role-Based Feature Distribution
+                </p>
+                <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+                  <div className="grid grid-cols-[1fr_100px_120px] border-b border-neutral-200 bg-[#141516] px-6 py-4 text-xs font-medium tracking-wider text-white uppercase sm:grid-cols-[1fr_140px_160px]">
+                    <span>Features</span>
+                    <span className="text-center">Admin</span>
+                    <span className="text-center">Super Admin</span>
+                  </div>
+                  {cs.swarajDetails.roleMatrix.map((row, i) => (
+                    <div
+                      key={row.feature}
+                      className={`grid grid-cols-[1fr_100px_120px] items-center px-6 py-4 text-sm sm:grid-cols-[1fr_140px_160px] ${
+                        i !== 0 ? "border-t border-neutral-200" : ""
+                      }`}
+                    >
+                      <span className="font-normal text-[#1c1d20]">
+                        {row.feature}
+                      </span>
+                      <span className="text-center font-medium text-neutral-500">
+                        {row.admin ? (
+                          <span className="text-[#455CE9]">✓</span>
+                        ) : (
+                          "—"
+                        )}
+                      </span>
+                      <span className="text-center font-medium text-[#455CE9]">
+                        {row.superAdmin ? "✓" : "—"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 05. Project Highlights */}
+              <div className="border-t border-neutral-300 pt-12">
+                <p className="mb-6 text-xs tracking-widest text-neutral-400 uppercase">
+                  05. Project Highlights
+                </p>
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+                  {cs.swarajDetails.highlights.map((h) => (
+                    <div
+                      key={h.label}
+                      className="rounded-2xl bg-[#141516] p-5 text-white"
+                    >
+                      <p className="text-2xl font-normal tracking-tight sm:text-3xl">
+                        {h.value}
+                      </p>
+                      <p className="mt-1.5 text-xs text-neutral-400">
+                        {h.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 06. Project Information */}
+              <div className="border-t border-neutral-300 pt-12">
+                <p className="mb-6 text-xs tracking-widest text-neutral-400 uppercase">
+                  06. Project Information
                 </p>
                 <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-[#fafafa]">
                   {cs.swarajDetails.details.map((row, i) => (

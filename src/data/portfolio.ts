@@ -30,11 +30,19 @@ export interface ProjectCaseStudy {
   swarajDetails?: {
     tags: string[];
     overview: string;
-    challenge: string;
-    solution: string;
-    keyFeatures: string[];
-    featuresLink: { label: string; href: string };
-    designPhilosophy: string;
+    problem: string;
+    solutionIntro: string;
+    interfaces: {
+      title: string;
+      description?: string;
+      items: string[];
+    }[];
+    roleMatrix: {
+      feature: string;
+      admin: boolean;
+      superAdmin: boolean;
+    }[];
+    highlights: { value: string; label: string }[];
     details: { label: string; value: string; href?: string }[];
     confidentialityNote: string;
   };
@@ -185,69 +193,113 @@ export const portfolioData = {
     {
       slug: "swaraj-hospital",
       title: "Swaraj Hospital",
-      category: "Full Stack & UI/UX",
+      category: "Full Stack & Multi-Role CMS",
       year: "2026",
       src: "/images/swaraj-hero.png",
       color: "#1F2A44",
       href: "https://www.swarajhospital.in/",
       caseStudy: {
         subtitle:
-          "Developed a patient-centric healthcare platform for Swaraj Hospital, enabling patients to discover specialists, explore medical departments, book OPD appointments and manage their bookings through a unified digital experience.",
-        role: "Healthcare Website & Online OPD Booking Platform",
-        duration: "Commercial Web Application · Live",
+          "Built a full-stack healthcare platform for Swaraj Hospital with online OPD booking, multi-role administrative dashboards, doctor management, patient callback tracking, recruitment management and an integrated content management system.",
+        role: "Full Stack Developer",
+        duration: "Healthcare Management & Appointment Booking Platform",
         tools: [
+          "Full Stack Development",
           "Healthcare",
-          "Web Development",
-          "Client Project",
+          "Multi-Role Dashboard",
+          "CMS",
           "Live",
         ],
         problem:
-          "The primary challenge was organizing extensive medical information, multiple departments, doctor profiles and appointment workflows into an intuitive interface accessible to users of different age groups and levels of digital literacy.",
+          "Managing patient appointments, callback requests, doctor information and website content through disconnected workflows can create operational inefficiencies. The challenge was to provide patients with a simple booking experience while giving hospital staff dedicated tools to manage their daily responsibilities.",
         insight:
-          "A centralized healthcare platform that brings together specialist discovery, department information and appointment booking within a consistent, patient-friendly interface.",
+          "Built a centralized platform with three interconnected interfaces—Patient Portal, Admin Dashboard, and Super Admin Dashboard—each tailored to a specific user role and its operational requirements.",
         solutions: [
-          "Online OPD appointment booking & appointment history management",
-          "Doctor profiles, specialist discovery & dedicated medical specialty pages",
-          "Callback scheduling, healthcare articles, careers & maternity services integration",
+          "Patient Portal: Online OPD booking, doctor discovery, medical specialties, appointment history, callback requests, blogs & careers.",
+          "Admin Dashboard: OPD booking management, callback leads management, and doctor directory management.",
+          "Super Admin Dashboard: Centralized oversight with Overview dashboard, Careers & Job Roles, and Blog CMS.",
         ],
         metrics: [
-          { value: "Swaraj", label: "Hospital" },
-          { value: "Healthcare", label: "Industry" },
-          { value: "Live", label: "In Production" },
-          { value: "Private", label: "Source Code" },
+          { value: "3", label: "Dedicated User Interfaces" },
+          { value: "2", label: "Admin Access Levels" },
+          { value: "6", label: "Administrative Modules" },
+          { value: "Live", label: "Commercial Deployment" },
         ],
         liveUrl: "https://www.swarajhospital.in/",
         isPrivateRepo: true,
         heroLogo3D: "/images/swaraj-logo.png",
         swarajDetails: {
-          tags: ["Healthcare", "Web Development", "Client Project", "Live"],
-          overview:
-            "Swaraj Hospital is a healthcare website developed to bridge the gap between patients and hospital services. The project focuses on simplifying appointment booking, improving access to medical information and establishing a professional digital presence for the hospital.",
-          challenge:
-            "The primary challenge was organizing extensive medical information, multiple departments, doctor profiles and appointment workflows into an intuitive interface accessible to users of different age groups and levels of digital literacy.",
-          solution:
-            "A centralized healthcare platform that brings together specialist discovery, department information and appointment booking within a consistent, patient-friendly interface.",
-          keyFeatures: [
-            "Online OPD appointment booking",
-            "Doctor profiles and specialist discovery",
-            "Dedicated medical specialty pages",
-            "Appointment history and management",
-            "Callback scheduling",
-            "Healthcare articles and blogs",
-            "Careers and recruitment section",
-            "Maternity services integration",
+          tags: [
+            "Full Stack Development",
+            "Healthcare",
+            "Multi-Role Dashboard",
+            "CMS",
+            "Live",
           ],
-          featuresLink: {
-            label: "Advanced Healthcare & OPD Booking",
-            href: "https://www.swarajhospital.in/my-appointments",
-          },
-          designPhilosophy:
-            "The visual identity combines deep blue and medical green with clean typography, structured layouts and clear calls to action to establish trust and make healthcare information easier to navigate.",
+          overview:
+            "Developed a full-stack healthcare platform for Swaraj Hospital that connects patient-facing services with internal administrative operations. The platform features three dedicated interfaces for patients, administrators and super administrators, bringing appointment management, doctor directories, patient enquiries, recruitment and content management into a unified digital ecosystem.",
+          problem:
+            "Managing patient appointments, callback requests, doctor information and website content through disconnected workflows can create operational inefficiencies. The challenge was to provide patients with a simple booking experience while giving hospital staff dedicated tools to manage their daily responsibilities.",
+          solutionIntro:
+            "Built a centralized platform with three interconnected interfaces, each tailored to a specific user role and its operational requirements.",
+          interfaces: [
+            {
+              title: "Patient Portal",
+              items: [
+                "Online OPD appointment booking",
+                "Doctor discovery and profiles",
+                "Medical specialty exploration",
+                "Appointment history",
+                "Callback requests",
+                "Healthcare blogs and articles",
+                "Career opportunities",
+              ],
+            },
+            {
+              title: "Admin Dashboard",
+              description:
+                "Designed for hospital staff to manage daily patient-related operations.",
+              items: [
+                "OPD booking management",
+                "Callback leads management",
+                "Doctor directory management",
+              ],
+            },
+            {
+              title: "Super Admin Dashboard",
+              description:
+                "Designed for centralized operational oversight and website management.",
+              items: [
+                "Overview dashboard",
+                "OPD booking management",
+                "Callback leads management",
+                "Doctor directory management",
+                "Careers and job roles management",
+                "Blog content management system (CMS)",
+              ],
+            },
+          ],
+          roleMatrix: [
+            { feature: "Overview Dashboard", admin: false, superAdmin: true },
+            { feature: "OPD Bookings", admin: true, superAdmin: true },
+            { feature: "Callback Leads", admin: true, superAdmin: true },
+            { feature: "Doctor Directory", admin: true, superAdmin: true },
+            { feature: "Careers & Job Roles", admin: false, superAdmin: true },
+            { feature: "Blog CMS", admin: false, superAdmin: true },
+          ],
+          highlights: [
+            { value: "3", label: "Dedicated User Interfaces" },
+            { value: "2", label: "Administrative Access Levels" },
+            { value: "6", label: "Administrative Modules" },
+            { value: "1", label: "Integrated CMS" },
+            { value: "Live", label: "Commercial Deployment" },
+          ],
           details: [
             { label: "Client", value: "Swaraj Hospital" },
             { label: "Industry", value: "Healthcare" },
+            { label: "Role", value: "Full Stack Developer" },
             { label: "Project Type", value: "Commercial Web Application" },
-            { label: "Status", value: "Live in Production" },
+            { label: "Status", value: "Live" },
             { label: "Source Code", value: "Private" },
             {
               label: "Website",
