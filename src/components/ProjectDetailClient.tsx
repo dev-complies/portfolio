@@ -297,6 +297,44 @@ function PageTransitionCurtain({
   );
 }
 
+function CurvedFooterDome({
+  footerBannerImage,
+  title,
+}: {
+  footerBannerImage?: string;
+  title: string;
+}) {
+  const bottomSectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: bottomSectionRef,
+    offset: ["start end", "end start"],
+  });
+  const circleHeight = useTransform(scrollYProgress, [0, 0.9], [50, 0]);
+
+  return (
+    <section
+      ref={bottomSectionRef}
+      className="overflow-hidden px-6 pt-8 pb-20 sm:px-12 sm:pb-28 md:px-24 lg:px-36"
+    >
+      {footerBannerImage && (
+        <div className="mx-auto mb-16 max-w-[1300px] overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-100 shadow-sm">
+          <Image
+            src={footerBannerImage}
+            alt={`${title} closing visual`}
+            width={1366}
+            height={714}
+            className="h-auto w-full object-cover"
+          />
+        </div>
+      )}
+
+      <motion.div style={{ height: circleHeight }} className="relative w-full">
+        <div className="absolute -left-[10%] z-10 h-[1550%] w-[120%] rounded-b-[50%] bg-white shadow-[0px_60px_50px_rgba(0,0,0,0.748)]" />
+      </motion.div>
+    </section>
+  );
+}
+
 export default function ProjectDetailClient({
   project,
 }: {
@@ -305,13 +343,6 @@ export default function ProjectDetailClient({
   const router = useRouter();
   const [showCurtain, setShowCurtain] = useState(true);
   const lenisRef = useRef<Lenis | null>(null);
-  const bottomSectionRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: bottomSectionRef,
-    offset: ["start end", "end start"],
-  });
-  const circleHeight = useTransform(scrollYProgress, [0, 0.9], [50, 0]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -565,29 +596,10 @@ export default function ProjectDetailClient({
 
         {/* Closing Visual Banner + Animated Curved Footer Dome (when not twiceShowcase) */}
         {!cs?.twiceShowcase && (
-          <section
-            ref={bottomSectionRef}
-            className="overflow-hidden px-6 pt-8 pb-20 sm:px-12 sm:pb-28 md:px-24 lg:px-36"
-          >
-            {cs?.footerBannerImage && (
-              <div className="mx-auto mb-16 max-w-[1300px] overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-100 shadow-sm">
-                <Image
-                  src={cs.footerBannerImage}
-                  alt={`${project.title} closing visual`}
-                  width={1366}
-                  height={714}
-                  className="h-auto w-full object-cover"
-                />
-              </div>
-            )}
-
-            <motion.div
-              style={{ height: circleHeight }}
-              className="relative w-full"
-            >
-              <div className="absolute -left-[10%] z-10 h-[1550%] w-[120%] rounded-b-[50%] bg-white shadow-[0px_60px_50px_rgba(0,0,0,0.748)]" />
-            </motion.div>
-          </section>
+          <CurvedFooterDome
+            footerBannerImage={cs?.footerBannerImage}
+            title={project.title}
+          />
         )}
       </div>
 
