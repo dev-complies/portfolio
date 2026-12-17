@@ -46,6 +46,7 @@ function TwiceProjectShowcase({
 }) {
   const [screenIndex, setScreenIndex] = useState(0);
   const [interactiveLive, setInteractiveLive] = useState(false);
+  const [zoomedMobile, setZoomedMobile] = useState<string | null>(null);
   const mobileRowRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress: mobileProgress } = useScroll({
@@ -167,29 +168,58 @@ function TwiceProjectShowcase({
         </MacBookMockup>
       </div>
 
-      {/* 5. 3-Column Staggered Mobile Screens Showcase */}
+      {/* 5. 3-Column Scalable & Staggered Mobile Screens Showcase */}
       <div
         ref={mobileRowRef}
-        className="px-6 pt-8 pb-24 sm:px-12 sm:pb-32 md:px-24"
+        className="px-6 pt-8 pb-24 sm:px-12 sm:pb-32 md:px-20"
       >
-        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8 lg:gap-14">
+        <div className="mx-auto grid max-w-[1260px] grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-8 lg:gap-14">
           {showcase.mobileScreens.map((mobileSrc, idx) => (
-            <motion.div
+            <motion.button
               key={`${mobileSrc}-${idx}`}
+              type="button"
+              onClick={() => setZoomedMobile(mobileSrc)}
               style={{ y: idx === 1 ? middleMobileY : sideMobileY }}
-              className="mx-auto w-full max-w-[290px] overflow-hidden rounded-[26px] shadow-[0_24px_55px_rgba(0,0,0,0.22)]"
+              className="group relative mx-auto aspect-[390/844] w-full max-w-[360px] cursor-zoom-in overflow-hidden rounded-[26px] shadow-[0_24px_55px_rgba(0,0,0,0.22)] transition-transform duration-500 ease-out hover:scale-[1.03]"
             >
               <Image
                 src={mobileSrc}
                 alt={`${title} mobile view ${idx + 1}`}
-                width={390}
-                height={844}
-                className="h-auto w-full"
+                fill
+                className="object-cover object-top"
               />
-            </motion.div>
+            </motion.button>
           ))}
         </div>
       </div>
+
+      {/* Mobile Screen Zoom Lightbox */}
+      <AnimatePresence>
+        {zoomedMobile && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setZoomedMobile(null)}
+            className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-black/80 p-6 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.33, 1, 0.68, 1] }}
+              className="relative aspect-[390/844] h-[85vh] max-h-[844px] overflow-hidden rounded-[32px] shadow-2xl"
+            >
+              <Image
+                src={zoomedMobile}
+                alt={`${title} mobile preview`}
+                fill
+                className="object-cover object-top"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Curved Sage-Gray Dome Transition into Dark Footer */}
       <div className="relative h-10 w-full overflow-visible">
