@@ -75,6 +75,73 @@ function ScaledLiveIframe({
   );
 }
 
+function Revolving3DLogo({ src, alt }: { src: string; alt: string }) {
+  // 14 stacked Z-slices create a solid 3D extruded thickness (~24px deep)
+  const depthLayers = Array.from({ length: 12 }, (_, i) => -10 + i * 1.8);
+
+  return (
+    <div className="mx-auto flex h-[340px] max-w-[1300px] flex-col items-center justify-center sm:h-[440px]">
+      <div className="relative flex items-center justify-center [perspective:1100px]">
+        <motion.div
+          animate={{ rotateY: 360 }}
+          transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+          style={{ transformStyle: "preserve-3d" }}
+          className="relative h-[220px] w-[300px] sm:h-[300px] sm:w-[420px]"
+        >
+          {/* Back Face (un-mirrored) */}
+          <div
+            style={{
+              transform: "translateZ(-12px) rotateY(180deg)",
+              backfaceVisibility: "hidden",
+            }}
+            className="absolute inset-0"
+          >
+            <Image src={src} alt={alt} fill priority className="object-contain" />
+          </div>
+
+          {/* 3D Extrusion Depth Slices */}
+          {depthLayers.map((z) => (
+            <div
+              key={z}
+              style={{
+                transform: `translateZ(${z}px)`,
+                filter: "brightness(0.55) saturate(1.2)",
+              }}
+              className="pointer-events-none absolute inset-0"
+            >
+              <Image src={src} alt="" fill className="object-contain" />
+            </div>
+          ))}
+
+          {/* Front Face */}
+          <div
+            style={{
+              transform: "translateZ(12px)",
+              backfaceVisibility: "hidden",
+            }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              priority
+              className="object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.12)]"
+            />
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Soft Ground Shadow */}
+      <motion.div
+        animate={{ scaleX: [1, 0.35, 1, 0.35, 1] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+        className="mt-6 h-4 w-56 rounded-full bg-black/10 blur-md sm:w-72"
+      />
+    </div>
+  );
+}
+
 function MacBookMockup({
   children,
 }: {
@@ -565,32 +632,12 @@ export default function ProjectDetailClient({
         </section>
 
         {/* Full-Width Cover, 3D Revolving Logo, or Full Behance Case Study Showcase */}
-        <section className="px-6 pb-20 sm:px-12 md:px-24 lg:px-36">
+        <section className="px-6 pb-16 sm:px-12 md:px-24 lg:px-36">
           {cs?.heroLogo3D ? (
-            <div className="relative mx-auto flex h-[380px] max-w-[1300px] items-center justify-center overflow-hidden rounded-3xl bg-[#141516] p-8 shadow-sm sm:h-[520px] sm:p-16">
-              {/* Subtle Gold & Navy Ambient Glow */}
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.16)_0%,rgba(31,42,68,0.22)_45%,transparent_75%)]" />
-              <div className="relative z-10 flex items-center justify-center [perspective:1200px]">
-                <motion.div
-                  animate={{ rotateY: 360 }}
-                  transition={{
-                    duration: 10,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  style={{ transformStyle: "preserve-3d" }}
-                  className="relative h-[240px] w-[320px] sm:h-[340px] sm:w-[460px]"
-                >
-                  <Image
-                    src={cs.heroLogo3D}
-                    alt={`${project.title} 3D logo`}
-                    fill
-                    priority
-                    className="object-contain drop-shadow-[0_24px_40px_rgba(212,175,55,0.22)]"
-                  />
-                </motion.div>
-              </div>
-            </div>
+            <Revolving3DLogo
+              src={cs.heroLogo3D}
+              alt={`${project.title} 3D logo`}
+            />
           ) : cs?.fullCaseStudyImage ? (
             <div className="mx-auto flex max-w-[1300px] flex-col gap-12">
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
