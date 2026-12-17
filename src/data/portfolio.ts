@@ -164,6 +164,76 @@ export const portfolioData = {
 
   projects: [
     {
+      slug: "swaraj-hospital",
+      title: "Swaraj Hospital",
+      category: "Full Stack & UI/UX",
+      year: "2026",
+      src: "/images/swaraj-hero.png",
+      color: "#1F2A44",
+      href: "https://www.swarajhospital.in/",
+      caseStudy: {
+        subtitle:
+          "End-to-end hospital platform & OPD booking system for Swaraj Hospital and Research Institute (NABH Pre-accredited, Balangir).",
+        role: "Full Stack Developer & UI/UX Designer",
+        duration: "Production Web App & Admin CMS",
+        tools: [
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js & Express",
+          "Prisma & PostgreSQL",
+          "Twilio OTP",
+          "Razorpay",
+        ],
+        problem:
+          "Patients needed a trustworthy digital front door to explore 12+ medical specialties, check live doctor schedules, and book OPD appointments online without phone queues or fragmented information.",
+        insight:
+          "Healthcare software has to feel calm, credible, and effortless—combining transparent clinical trust (NABH credentials, ICU/NICU comparisons) with a frictionless SMS OTP and Razorpay booking flow.",
+        solutions: [
+          "Multi-Step OPD Booking: Twilio SMS OTP verification, patient profile management, live doctor schedule selection, and Razorpay payment verification.",
+          "Editorial Clinical Interface: Sticky-stacking sections, 12 specialty detail routes, 9 diagnostic showcases, and a transparent Swaraj vs. Local Hospitals comparison.",
+          "JWT-Protected Admin CMS: Dedicated /admin dashboard to manage OPD bookings, leads, doctor schedules, specializations, and published health articles.",
+        ],
+        metrics: [
+          { value: "12+", label: "Medical Specialties" },
+          { value: "9", label: "Diagnostic Units" },
+          { value: "Twilio", label: "SMS OTP Auth" },
+          { value: "Razorpay", label: "Online OPD Pay" },
+        ],
+        liveUrl: "https://www.swarajhospital.in/",
+        isPrivateRepo: true,
+        twiceShowcase: {
+          canvasColor: "#C0CAC9",
+          liveIframeUrl: "https://www.swarajhospital.in/",
+          macbook1Screens: [
+            "/images/swaraj-hero.png",
+            "/images/swaraj-specialties.png",
+            "/images/swaraj-doctors.png",
+            "/images/swaraj-comparison.png",
+            "/images/swaraj-diagnostics.png",
+          ],
+          framelessScreen: "/images/swaraj-doctors.png",
+          fullBleedScreen: "/images/swaraj-comparison.png",
+          macbook2Screen: "/images/swaraj-specialties.png",
+          mobileScreens: [
+            "/images/swaraj-mobile-hero.png",
+            "/images/swaraj-mobile-doctors.png",
+            "/images/swaraj-mobile-doctors.png",
+          ],
+        },
+        galleryImages: [
+          {
+            src: "/images/swaraj-hero.png",
+            caption: "Hero & Multispeciality Introduction — NABH Pre-accredited Care",
+          },
+          {
+            src: "/images/swaraj-specialties.png",
+            caption: "12+ Medical Specialities Carousel & Interactive Department Cards",
+          },
+        ],
+      },
+    },
+    {
       slug: "google-classroom-redesign",
       title: "Google Classroom Redesign",
       category: "UI/UX Case Study & Research",
@@ -287,76 +357,6 @@ export const portfolioData = {
         fullCaseStudyImage: "/images/undergrads-case-study.png",
         fullCaseStudyWidth: 1440,
         fullCaseStudyHeight: 21600,
-      },
-    },
-    {
-      slug: "swaraj-hospital",
-      title: "Swaraj Hospital",
-      category: "Full Stack & UI/UX",
-      year: "2026",
-      src: "/images/swaraj-hero.png",
-      color: "#1F2A44",
-      href: "https://www.swarajhospital.in/",
-      caseStudy: {
-        subtitle:
-          "End-to-end hospital platform & OPD booking system for Swaraj Hospital and Research Institute (NABH Pre-accredited, Balangir).",
-        role: "Full Stack Developer & UI/UX Designer",
-        duration: "Production Web App & Admin CMS",
-        tools: [
-          "React 19",
-          "TypeScript",
-          "Tailwind CSS",
-          "Node.js & Express",
-          "Prisma & PostgreSQL",
-          "Twilio OTP",
-          "Razorpay",
-        ],
-        problem:
-          "Patients needed a trustworthy digital front door to explore 12+ medical specialties, check live doctor schedules, and book OPD appointments online without phone queues or fragmented information.",
-        insight:
-          "Healthcare software has to feel calm, credible, and effortless—combining transparent clinical trust (NABH credentials, ICU/NICU comparisons) with a frictionless SMS OTP and Razorpay booking flow.",
-        solutions: [
-          "Multi-Step OPD Booking: Twilio SMS OTP verification, patient profile management, live doctor schedule selection, and Razorpay payment verification.",
-          "Editorial Clinical Interface: Sticky-stacking sections, 12 specialty detail routes, 9 diagnostic showcases, and a transparent Swaraj vs. Local Hospitals comparison.",
-          "JWT-Protected Admin CMS: Dedicated /admin dashboard to manage OPD bookings, leads, doctor schedules, specializations, and published health articles.",
-        ],
-        metrics: [
-          { value: "12+", label: "Medical Specialties" },
-          { value: "9", label: "Diagnostic Units" },
-          { value: "Twilio", label: "SMS OTP Auth" },
-          { value: "Razorpay", label: "Online OPD Pay" },
-        ],
-        liveUrl: "https://www.swarajhospital.in/",
-        isPrivateRepo: true,
-        twiceShowcase: {
-          canvasColor: "#C0CAC9",
-          liveIframeUrl: "https://www.swarajhospital.in/",
-          macbook1Screens: [
-            "/images/swaraj-hero.png",
-            "/images/swaraj-specialties.png",
-            "/images/swaraj-doctors.png",
-            "/images/swaraj-comparison.png",
-            "/images/swaraj-diagnostics.png",
-          ],
-          framelessScreen: "/images/swaraj-doctors.png",
-          fullBleedScreen: "/images/swaraj-comparison.png",
-          macbook2Screen: "/images/swaraj-specialties.png",
-          mobileScreens: [
-            "/images/swaraj-mobile-hero.png",
-            "/images/swaraj-mobile-doctors.png",
-            "/images/swaraj-mobile-doctors.png",
-          ],
-        },
-        galleryImages: [
-          {
-            src: "/images/swaraj-hero.png",
-            caption: "Hero & Multispeciality Introduction — NABH Pre-accredited Care",
-          },
-          {
-            src: "/images/swaraj-specialties.png",
-            caption: "12+ Medical Specialities Carousel & Interactive Department Cards",
-          },
-        ],
       },
     },
     {
