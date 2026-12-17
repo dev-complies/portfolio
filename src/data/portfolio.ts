@@ -129,6 +129,7 @@ export const portfolioData = {
     timeZoneLabel: "IST",
     email: "designer.who.codes.1@gmail.com",
     phone: "+91 6397250196",
+    resumeUrl: "/resume.pdf",
     heroImage: "/images/hero-cutout.png",
     aboutPhrase:
       "Crafting expressive digital products where thoughtful design meets solid engineering. Building at the intersection of motion, aesthetics, and full-stack performance.",

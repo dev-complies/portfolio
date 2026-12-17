@@ -12,6 +12,7 @@ interface RoundedButtonProps
   href?: string;
   target?: string;
   rel?: string;
+  download?: string | boolean;
 }
 
 export default function RoundedButton({
@@ -21,6 +22,7 @@ export default function RoundedButton({
   href,
   target,
   rel,
+  download,
   onClick,
   ...attributes
 }: RoundedButtonProps) {
@@ -81,8 +83,9 @@ export default function RoundedButton({
       <Magnetic>
         <a
           href={href}
-          target={target ?? (isExternal ? "_blank" : undefined)}
-          rel={rel ?? (isExternal ? "noreferrer" : undefined)}
+          target={download ? undefined : (target ?? (isExternal ? "_blank" : undefined))}
+          rel={download ? undefined : (rel ?? (isExternal ? "noreferrer" : undefined))}
+          download={download}
           onMouseEnter={manageMouseEnter}
           onMouseLeave={manageMouseLeave}
           className={`relative inline-flex cursor-pointer items-center justify-center overflow-hidden rounded-full border border-neutral-400/50 px-12 py-4 transition-colors duration-300 hover:text-white ${className}`}

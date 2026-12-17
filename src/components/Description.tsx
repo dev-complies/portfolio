@@ -4,8 +4,10 @@ import React, { useLayoutEffect, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, Download } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import RoundedButton from "./RoundedButton";
+import Magnetic from "./Magnetic";
 
 const slideUpWord = {
   initial: { y: "100%" },
@@ -97,14 +99,39 @@ export default function Description({
 
         {/* Right: Subtext + Parallax Magnetic Circular Button */}
         <div className="relative flex flex-col justify-between gap-12 lg:w-[300px]">
-          <motion.p
+          <motion.div
             variants={opacityReveal}
             initial="initial"
             animate={isInView ? "open" : "closed"}
-            className="text-base leading-relaxed font-light text-neutral-700"
+            className="flex flex-col gap-5"
           >
-            {portfolioData.personal.aboutSubtext}
-          </motion.p>
+            <p className="text-base leading-relaxed font-light text-neutral-700">
+              {portfolioData.personal.aboutSubtext}
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Magnetic strength={0.25}>
+                <a
+                  href={portfolioData.personal.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 px-4 py-2 text-xs font-medium text-[#1c1d20] transition-colors hover:border-[#455CE9] hover:bg-[#455CE9] hover:text-white"
+                >
+                  <span>View Resume</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.25}>
+                <a
+                  href={portfolioData.personal.resumeUrl}
+                  download="Dev-Maheshwari-Resume.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1c1d20] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#455CE9]"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download CV</span>
+                </a>
+              </Magnetic>
+            </div>
+          </motion.div>
 
           <div ref={buttonWrapRef} className="self-end lg:mt-8 lg:self-start">
             <RoundedButton

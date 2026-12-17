@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownLeft } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Download } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import Magnetic from "./Magnetic";
 import RoundedButton from "./RoundedButton";
@@ -40,7 +40,7 @@ export default function Footer() {
     return () => clearInterval(interval);
   }, []);
 
-  const { fullName, heroImage, email, phone, editionYear } =
+  const { fullName, heroImage, email, phone, resumeUrl, editionYear } =
     portfolioData.personal;
 
   return (
@@ -93,7 +93,7 @@ export default function Footer() {
           </motion.div>
         </div>
 
-        {/* Contact Pill Buttons */}
+        {/* Contact & Resume Pill Buttons */}
         <div className="mt-16 flex flex-wrap gap-4 sm:mt-20">
           <RoundedButton
             href={`mailto:${email}`}
@@ -108,6 +108,27 @@ export default function Footer() {
             className="!border-neutral-600 !px-8 !py-5 text-sm font-normal text-white sm:text-base"
           >
             {phone}
+          </RoundedButton>
+          <RoundedButton
+            href={resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            backgroundColor="#455CE9"
+            className="!border-neutral-600 !px-8 !py-5 text-sm font-normal text-white sm:text-base"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              View Resume <ArrowUpRight className="h-4 w-4" />
+            </span>
+          </RoundedButton>
+          <RoundedButton
+            href={resumeUrl}
+            download="Dev-Maheshwari-Resume.pdf"
+            backgroundColor="#455CE9"
+            className="!border-neutral-600 !px-8 !py-5 text-sm font-normal text-white sm:text-base"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <Download className="h-4 w-4" /> Download CV
+            </span>
           </RoundedButton>
         </div>
       </div>
