@@ -15,7 +15,18 @@ import SlidingImages from "@/components/SlidingImages";
 import Footer from "@/components/Footer";
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(() => {
+    if (typeof window !== "undefined") {
+      return !sessionStorage.getItem("portfolio_preloaded");
+    }
+    return true;
+  });
+  const [skipHeroDelay] = useState(() => {
+    if (typeof window !== "undefined") {
+      return Boolean(sessionStorage.getItem("portfolio_preloaded"));
+    }
+    return false;
+  });
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -56,13 +67,20 @@ export default function Home() {
   return (
     <main className="relative min-h-screen w-full overflow-x-clip bg-[#141516]">
       <AnimatePresence mode="wait">
-        {isLoading && <Preloader onFinish={() => setIsLoading(false)} />}
+        {isLoading && (
+          <Preloader
+            onFinish={() => {
+              sessionStorage.setItem("portfolio_preloaded", "1");
+              setIsLoading(false);
+            }}
+          />
+        )}
       </AnimatePresence>
 
       <Header onNavigate={handleNavigate} />
-      <Landing />
+      <Landing immediate={skipHeroDelay} />
       <Description onNavigate={handleNavigate} />
-      <Projects onNavigate={handleNavigate} />
+      <Projects />
       <Testimonials />
       <SlidingImages />
       <Footer />

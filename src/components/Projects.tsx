@@ -29,11 +29,7 @@ const scaleAnimation = {
   },
 };
 
-export default function Projects({
-  onNavigate,
-}: {
-  onNavigate: (href: string) => void;
-}) {
+export default function Projects() {
   const [modal, setModal] = useState<ModalState>({ active: false, index: 0 });
   const modalContainerRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);

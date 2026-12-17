@@ -8,19 +8,11 @@ import { motion } from "framer-motion";
 import { ArrowDownRight, Globe } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
-const slideUpHero = {
-  initial: { y: 300 },
-  enter: {
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.33, 1, 0.68, 1] as const,
-      delay: 2.3,
-    },
-  },
-};
-
-export default function Landing() {
+export default function Landing({
+  immediate = false,
+}: {
+  immediate?: boolean;
+}) {
   const firstTextRef = useRef<HTMLParagraphElement>(null);
   const secondTextRef = useRef<HTMLParagraphElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -75,13 +67,20 @@ export default function Landing() {
     portfolioData.personal;
 
   return (
-    <motion.section
-      id="top"
-      variants={slideUpHero}
-      initial="initial"
-      animate="enter"
-      className="relative flex h-screen min-h-[700px] w-full overflow-hidden bg-[#999D9E]"
-    >
+    <div className="w-full bg-[#999D9E]">
+      <motion.section
+        id="top"
+        initial={immediate ? { y: 0 } : { y: 300 }}
+        animate={{
+          y: 0,
+          transition: {
+            duration: 0.6,
+            ease: [0.33, 1, 0.68, 1] as const,
+            delay: immediate ? 0 : 2.1,
+          },
+        }}
+        className="relative flex h-screen min-h-[700px] w-full overflow-hidden bg-[#999D9E]"
+      >
       {/* Centered Hero Portrait */}
       <div className="pointer-events-none absolute inset-0 flex items-end justify-center">
         <div className="relative h-[88vh] w-full max-w-[720px]">
@@ -134,5 +133,6 @@ export default function Landing() {
         </div>
       </div>
     </motion.section>
+    </div>
   );
 }
