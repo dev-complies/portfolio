@@ -95,7 +95,7 @@ export default function WorkArchiveClient() {
   const router = useRouter();
   const [showCurtain, setShowCurtain] = useState(true);
   const [filter, setFilter] = useState<FilterType>("All");
-  const [viewMode, setViewMode] = useState<"list" | "grid">("list");
+  const [viewMode, setViewMode] = useState<"list" | "grid">("grid");
   const [modal, setModal] = useState({ active: false, index: 0 });
 
   const lenisRef = useRef<Lenis | null>(null);
