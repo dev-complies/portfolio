@@ -16,6 +16,7 @@ export interface ProjectCaseStudy {
   liveUrl?: string;
   githubUrl?: string;
   isPrivateRepo?: boolean;
+  heroLogo3D?: string;
   galleryImages?: { src: string; caption: string }[];
   twiceShowcase?: {
     canvasColor: string;
@@ -202,6 +203,7 @@ export const portfolioData = {
         ],
         liveUrl: "https://www.swarajhospital.in/",
         isPrivateRepo: true,
+        heroLogo3D: "/images/swaraj-logo.png",
         twiceShowcase: {
           canvasColor: "#C0CAC9",
           liveIframeUrl: "https://www.swarajhospital.in/",

@@ -564,9 +564,34 @@ export default function ProjectDetailClient({
           </div>
         </section>
 
-        {/* Full-Width Cover or Full Behance Case Study Showcase */}
+        {/* Full-Width Cover, 3D Revolving Logo, or Full Behance Case Study Showcase */}
         <section className="px-6 pb-20 sm:px-12 md:px-24 lg:px-36">
-          {cs?.fullCaseStudyImage ? (
+          {cs?.heroLogo3D ? (
+            <div className="relative mx-auto flex h-[380px] max-w-[1300px] items-center justify-center overflow-hidden rounded-3xl bg-[#141516] p-8 shadow-sm sm:h-[520px] sm:p-16">
+              {/* Subtle Gold & Navy Ambient Glow */}
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.16)_0%,rgba(31,42,68,0.22)_45%,transparent_75%)]" />
+              <div className="relative z-10 flex items-center justify-center [perspective:1200px]">
+                <motion.div
+                  animate={{ rotateY: 360 }}
+                  transition={{
+                    duration: 10,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                  style={{ transformStyle: "preserve-3d" }}
+                  className="relative h-[240px] w-[320px] sm:h-[340px] sm:w-[460px]"
+                >
+                  <Image
+                    src={cs.heroLogo3D}
+                    alt={`${project.title} 3D logo`}
+                    fill
+                    priority
+                    className="object-contain drop-shadow-[0_24px_40px_rgba(212,175,55,0.22)]"
+                  />
+                </motion.div>
+              </div>
+            </div>
+          ) : cs?.fullCaseStudyImage ? (
             <div className="mx-auto flex max-w-[1300px] flex-col gap-12">
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
                 {cs.metrics.map((m) => (
