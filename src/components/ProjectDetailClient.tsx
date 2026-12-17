@@ -8,11 +8,199 @@ import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Lock } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Globe, Lock, Play } from "lucide-react";
 import { ProjectItem } from "@/data/portfolio";
 import Header from "./Header";
 import RoundedButton from "./RoundedButton";
 import Footer from "./Footer";
+
+function MacBookMockup({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="mx-auto w-full max-w-[1060px]">
+      {/* Lid / Screen Bezel */}
+      <div className="relative rounded-t-[20px] border-[10px] border-[#18191b] bg-[#18191b] shadow-[0_30px_80px_rgba(0,0,0,0.28)] sm:rounded-t-[28px] sm:border-[14px]">
+        {/* Camera Notch / Dot */}
+        <div className="pointer-events-none absolute -top-[9px] left-1/2 z-20 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-neutral-700" />
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] bg-[#0B0C0F]">
+          {children}
+        </div>
+      </div>
+      {/* Aluminum Lower Deck & Hinge Lip */}
+      <div className="relative mx-auto h-3.5 w-[106%] -left-[3%] rounded-b-xl bg-gradient-to-b from-[#d9dce0] via-[#b8bcc2] to-[#8e9399] shadow-[0_14px_30px_rgba(0,0,0,0.25)] sm:h-5">
+        <div className="mx-auto h-1.5 w-24 rounded-b-md bg-[#9ca1a7]" />
+      </div>
+    </div>
+  );
+}
+
+function TwiceProjectShowcase({
+  showcase,
+  title,
+}: {
+  showcase: NonNullable<NonNullable<ProjectItem["caseStudy"]>["twiceShowcase"]>;
+  title: string;
+}) {
+  const [screenIndex, setScreenIndex] = useState(0);
+  const [interactiveLive, setInteractiveLive] = useState(false);
+  const mobileRowRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress: mobileProgress } = useScroll({
+    target: mobileRowRef,
+    offset: ["start end", "end start"],
+  });
+  const middleMobileY = useTransform(mobileProgress, [0, 1], [40, -40]);
+  const sideMobileY = useTransform(mobileProgress, [0, 1], [-20, 20]);
+
+  useEffect(() => {
+    if (interactiveLive) return;
+    const timer = setInterval(() => {
+      setScreenIndex((prev) => (prev + 1) % showcase.macbook1Screens.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [interactiveLive, showcase.macbook1Screens.length]);
+
+  return (
+    <div
+      style={{ backgroundColor: showcase.canvasColor }}
+      className="relative w-full pt-24 pb-10 sm:pt-32"
+    >
+      {/* 1. First MacBook Pro 16" Mockup — Auto-playing Live Screens / Interactive Iframe */}
+      <div className="px-6 pb-20 sm:px-12 sm:pb-28 md:px-20">
+        <div className="mx-auto mb-5 flex max-w-[1060px] items-center justify-between">
+          <div className="flex items-center gap-2 text-xs tracking-widest text-[#1c1d20]/70 uppercase">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600" />
+            <span>
+              {interactiveLive
+                ? "Interactive Live Website"
+                : "Live Screens Tour"}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setInteractiveLive((v) => !v)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1c1d20] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#455CE9]"
+          >
+            {interactiveLive ? (
+              <>
+                <Play className="h-3 w-3" />
+                <span>Auto-Play Screens</span>
+              </>
+            ) : (
+              <>
+                <Globe className="h-3 w-3" />
+                <span>Interact Live</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        <MacBookMockup>
+          {interactiveLive ? (
+            <iframe
+              src={showcase.liveIframeUrl}
+              title={`${title} live website`}
+              className="h-full w-full border-0 bg-white"
+            />
+          ) : (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={showcase.macbook1Screens[screenIndex]}
+                initial={{ opacity: 0, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: [0.33, 1, 0.68, 1] }}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src={showcase.macbook1Screens[screenIndex]}
+                  alt={`${title} screen ${screenIndex + 1}`}
+                  fill
+                  className="object-cover object-top"
+                />
+              </motion.div>
+            </AnimatePresence>
+          )}
+        </MacBookMockup>
+      </div>
+
+      {/* 2. Frameless Screen Capture (Doctors Directory & Filters) */}
+      <div className="px-6 pb-20 sm:px-16 sm:pb-28 md:px-28">
+        <div className="mx-auto max-w-[1060px] overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.16)]">
+          <Image
+            src={showcase.framelessScreen}
+            alt={`${title} doctors directory`}
+            width={1440}
+            height={900}
+            className="h-auto w-full"
+          />
+        </div>
+      </div>
+
+      {/* 3. Full-Bleed Dark-Scrim Showcase Band */}
+      <div className="relative my-8 w-full overflow-hidden">
+        <div className="relative aspect-[16/9] max-h-[620px] w-full">
+          <Image
+            src={showcase.fullBleedScreen}
+            alt={`${title} clinical comparison`}
+            fill
+            className="object-cover object-top"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-[#0B0C0F]/20" />
+        </div>
+      </div>
+
+      {/* 4. Second MacBook Pro 16" Mockup — Specialities & Care */}
+      <div className="px-6 pt-20 pb-20 sm:px-12 sm:pt-28 sm:pb-28 md:px-20">
+        <MacBookMockup>
+          <div className="relative h-full w-full">
+            <Image
+              src={showcase.macbook2Screen}
+              alt={`${title} specialities`}
+              fill
+              className="object-cover object-top"
+            />
+          </div>
+        </MacBookMockup>
+      </div>
+
+      {/* 5. 3-Column Staggered Mobile Screens Showcase */}
+      <div
+        ref={mobileRowRef}
+        className="px-6 pt-8 pb-24 sm:px-12 sm:pb-32 md:px-24"
+      >
+        <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8 lg:gap-14">
+          {showcase.mobileScreens.map((mobileSrc, idx) => (
+            <motion.div
+              key={`${mobileSrc}-${idx}`}
+              style={{ y: idx === 1 ? middleMobileY : sideMobileY }}
+              className="mx-auto w-full max-w-[290px] overflow-hidden rounded-[26px] shadow-[0_24px_55px_rgba(0,0,0,0.22)]"
+            >
+              <Image
+                src={mobileSrc}
+                alt={`${title} mobile view ${idx + 1}`}
+                width={390}
+                height={844}
+                className="h-auto w-full"
+              />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Curved Sage-Gray Dome Transition into Dark Footer */}
+      <div className="relative h-10 w-full overflow-visible">
+        <div
+          style={{ backgroundColor: showcase.canvasColor }}
+          className="absolute -left-[10%] z-10 h-[1550%] w-[120%] rounded-b-[50%] shadow-[0px_60px_50px_rgba(0,0,0,0.748)]"
+        />
+      </div>
+    </div>
+  );
+}
 
 function PageTransitionCurtain({
   title,
@@ -229,7 +417,6 @@ export default function ProjectDetailClient({
         <section className="px-6 pb-20 sm:px-12 md:px-24 lg:px-36">
           {cs?.fullCaseStudyImage ? (
             <div className="mx-auto flex max-w-[1300px] flex-col gap-12">
-              {/* Impact Metrics Bar */}
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
                 {cs.metrics.map((m) => (
                   <div
@@ -246,7 +433,6 @@ export default function ProjectDetailClient({
                 ))}
               </div>
 
-              {/* Complete High-Res Behance Case Study */}
               <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
                 <Image
                   src={cs.fullCaseStudyImage}
@@ -266,18 +452,25 @@ export default function ProjectDetailClient({
                   alt={project.title}
                   fill
                   priority
-                  className="object-contain"
+                  className="object-cover object-top"
                 />
               </div>
             </div>
           )}
         </section>
 
-        {/* Fallback Structured Case Study Deep Dive (when no fullCaseStudyImage) */}
-        {cs && !cs.fullCaseStudyImage && (
+        {/* Twice-Style Multi-Screen & MacBook Showcase */}
+        {cs?.twiceShowcase && (
+          <TwiceProjectShowcase
+            showcase={cs.twiceShowcase}
+            title={project.title}
+          />
+        )}
+
+        {/* Fallback Structured Case Study Deep Dive */}
+        {cs && !cs.fullCaseStudyImage && !cs.twiceShowcase && (
           <section className="px-6 pb-24 sm:px-12 md:px-24 lg:px-36">
             <div className="mx-auto flex max-w-[1300px] flex-col gap-20">
-              {/* Impact Metrics Bar */}
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
                 {cs.metrics.map((m) => (
                   <div
@@ -294,61 +487,28 @@ export default function ProjectDetailClient({
                 ))}
               </div>
 
-              {/* Live Interface Screenshots Gallery */}
-              {cs.galleryImages && cs.galleryImages.length > 0 && (
-                <div className="flex flex-col gap-10">
-                  {cs.galleryImages.map((img) => (
-                    <div
-                      key={img.src}
-                      className="overflow-hidden rounded-3xl border border-neutral-200 bg-[#f7f7f7] p-4 sm:p-8"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-lg">
-                        <Image
-                          src={img.src}
-                          alt={img.caption}
-                          fill
-                          className="object-cover object-top"
-                        />
-                      </div>
-                      <p className="mt-4 text-center text-xs tracking-wider text-neutral-500 uppercase">
-                        {img.caption}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Problem & Core Insight */}
               <div className="grid gap-10 border-t border-neutral-300 pt-14 lg:grid-cols-2 lg:gap-16">
                 <div>
                   <p className="text-xs tracking-widest text-[#C94A38] uppercase">
                     01 / The Problem
                   </p>
-                  <h2 className="mt-3 text-2xl font-normal tracking-tight sm:text-3xl">
-                    Ambiguity at 11:57 PM
-                  </h2>
                   <p className="mt-4 text-base leading-relaxed font-light text-neutral-600">
                     {cs.problem}
                   </p>
                 </div>
-
                 <div>
                   <p className="text-xs tracking-widest text-[#455CE9] uppercase">
                     02 / Core Reframe
                   </p>
-                  <h2 className="mt-3 text-2xl font-normal tracking-tight sm:text-3xl">
-                    A Trust UI, Not Just a Submission UI
-                  </h2>
                   <p className="mt-4 text-base leading-relaxed font-normal text-[#1c1d20]">
                     &ldquo;{cs.insight}&rdquo;
                   </p>
                 </div>
               </div>
 
-              {/* Key UX Solutions */}
               <div className="border-t border-neutral-300 pt-14">
                 <p className="text-xs tracking-widest text-neutral-500 uppercase">
-                  03 / Key UX Solutions
+                  03 / Key Solutions
                 </p>
                 <div className="mt-8 grid gap-6 md:grid-cols-3">
                   {cs.solutions.map((sol, i) => (
@@ -369,173 +529,36 @@ export default function ProjectDetailClient({
                   ))}
                 </div>
               </div>
-
-              {/* Research & Discovery */}
-              {cs.researchStats && (
-                <div className="border-t border-neutral-300 pt-14">
-                  <p className="text-xs tracking-widest text-[#C94A38] uppercase">
-                    04 / Research &amp; Discovery
-                  </p>
-                  <h2 className="mt-3 text-2xl font-normal tracking-tight sm:text-3xl">
-                    &ldquo;I wasn&apos;t the only one.&rdquo;
-                  </h2>
-                  <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                    {cs.researchStats.map((stat) => (
-                      <div
-                        key={stat.label}
-                        className="rounded-2xl border border-neutral-200 bg-[#fafafa] p-5"
-                      >
-                        <p className="text-3xl font-normal tracking-tight text-[#C94A38]">
-                          {stat.value}
-                        </p>
-                        <p className="mt-1 text-xs text-neutral-500 uppercase">
-                          {stat.label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  {cs.studentQuotes && (
-                    <div className="mt-6 grid gap-4 md:grid-cols-3">
-                      {cs.studentQuotes.map((q) => (
-                        <div
-                          key={q.author}
-                          className="flex flex-col justify-between gap-4 rounded-2xl bg-[#1c1d20] p-6 text-white"
-                        >
-                          <p className="text-sm leading-relaxed font-light text-neutral-200">
-                            &ldquo;{q.quote}&rdquo;
-                          </p>
-                          <p className="text-xs text-neutral-400">
-                            — {q.author}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* User Persona */}
-              {cs.persona && (
-                <div className="border-t border-neutral-300 pt-14">
-                  <p className="text-xs tracking-widest text-neutral-500 uppercase">
-                    05 / User Persona
-                  </p>
-                  <div className="mt-6 flex flex-col justify-between gap-8 rounded-3xl border border-neutral-200 bg-[#FAF9F6] p-8 lg:flex-row lg:items-center">
-                    <div className="max-w-[560px]">
-                      <h3 className="text-2xl font-medium tracking-tight">
-                        {cs.persona.name}
-                      </h3>
-                      <p className="mt-1 text-sm text-neutral-500">
-                        {cs.persona.details}
-                      </p>
-                      <p className="mt-4 text-lg font-normal text-[#1c1d20]">
-                        &ldquo;{cs.persona.quote}&rdquo;
-                      </p>
-                    </div>
-                    <div className="grid grid-cols-3 gap-4 sm:gap-6">
-                      {cs.persona.scores.map((s) => (
-                        <div
-                          key={s.label}
-                          className="rounded-2xl border border-neutral-200 bg-white px-5 py-4 text-center"
-                        >
-                          <p className="text-xl font-medium text-[#1c1d20]">
-                            {s.value}
-                          </p>
-                          <p className="mt-1 text-[11px] tracking-wider text-neutral-500 uppercase">
-                            {s.label}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Three Key Fixes: Before vs After */}
-              {cs.threeFixes && (
-                <div className="border-t border-neutral-300 pt-14">
-                  <p className="text-xs tracking-widest text-[#C94A38] uppercase">
-                    06 / Before vs. After
-                  </p>
-                  <h2 className="mt-3 text-2xl font-normal tracking-tight sm:text-3xl">
-                    The three moments that had to change.
-                  </h2>
-                  <div className="mt-8 flex flex-col gap-5">
-                    {cs.threeFixes.map((fix) => (
-                      <div
-                        key={fix.number}
-                        className="grid gap-6 rounded-2xl border border-neutral-200 bg-white p-6 lg:grid-cols-[260px_1fr_1fr]"
-                      >
-                        <div>
-                          <span className="font-mono text-xs text-[#C94A38]">
-                            {fix.number}
-                          </span>
-                          <h4 className="mt-1 text-lg font-medium tracking-tight">
-                            {fix.title}
-                          </h4>
-                        </div>
-                        <div className="rounded-xl bg-neutral-100 p-4">
-                          <p className="text-[11px] tracking-widest text-neutral-500 uppercase">
-                            Before
-                          </p>
-                          <p className="mt-1.5 text-sm font-light text-neutral-700">
-                            {fix.before}
-                          </p>
-                        </div>
-                        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-                          <p className="text-[11px] tracking-widest text-emerald-700 uppercase">
-                            After
-                          </p>
-                          <p className="mt-1.5 text-sm font-normal text-emerald-950">
-                            {fix.after}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Reflection */}
-              {cs.reflection && (
-                <div className="rounded-3xl bg-[#141516] p-8 text-white sm:p-12">
-                  <p className="text-xs tracking-widest text-[#C94A38] uppercase">
-                    07 / Reflection
-                  </p>
-                  <p className="mt-4 max-w-[820px] text-xl leading-relaxed font-light text-neutral-200 sm:text-2xl">
-                    {cs.reflection}
-                  </p>
-                </div>
-              )}
             </div>
           </section>
         )}
 
-        {/* Closing Visual Banner + Animated Curved Footer Dome */}
-        <section
-          ref={bottomSectionRef}
-          className="overflow-hidden px-6 pt-8 pb-20 sm:px-12 sm:pb-28 md:px-24 lg:px-36"
-        >
-          {cs?.footerBannerImage && (
-            <div className="mx-auto mb-16 max-w-[1300px] overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-100 shadow-sm">
-              <Image
-                src={cs.footerBannerImage}
-                alt={`${project.title} closing visual`}
-                width={1366}
-                height={714}
-                className="h-auto w-full object-cover"
-              />
-            </div>
-          )}
-
-          <motion.div
-            style={{ height: circleHeight }}
-            className="relative w-full"
+        {/* Closing Visual Banner + Animated Curved Footer Dome (when not twiceShowcase) */}
+        {!cs?.twiceShowcase && (
+          <section
+            ref={bottomSectionRef}
+            className="overflow-hidden px-6 pt-8 pb-20 sm:px-12 sm:pb-28 md:px-24 lg:px-36"
           >
-            <div className="absolute -left-[10%] z-10 h-[1550%] w-[120%] rounded-b-[50%] bg-white shadow-[0px_60px_50px_rgba(0,0,0,0.748)]" />
-          </motion.div>
-        </section>
+            {cs?.footerBannerImage && (
+              <div className="mx-auto mb-16 max-w-[1300px] overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-100 shadow-sm">
+                <Image
+                  src={cs.footerBannerImage}
+                  alt={`${project.title} closing visual`}
+                  width={1366}
+                  height={714}
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+            )}
+
+            <motion.div
+              style={{ height: circleHeight }}
+              className="relative w-full"
+            >
+              <div className="absolute -left-[10%] z-10 h-[1550%] w-[120%] rounded-b-[50%] bg-white shadow-[0px_60px_50px_rgba(0,0,0,0.748)]" />
+            </motion.div>
+          </section>
+        )}
       </div>
 
       <Footer />

@@ -17,6 +17,15 @@ export interface ProjectCaseStudy {
   githubUrl?: string;
   isPrivateRepo?: boolean;
   galleryImages?: { src: string; caption: string }[];
+  twiceShowcase?: {
+    canvasColor: string;
+    liveIframeUrl: string;
+    macbook1Screens: string[];
+    framelessScreen: string;
+    fullBleedScreen: string;
+    macbook2Screen: string;
+    mobileScreens: string[];
+  };
   fullCaseStudyImage?: string;
   fullCaseStudyWidth?: number;
   fullCaseStudyHeight?: number;
@@ -319,6 +328,25 @@ export const portfolioData = {
         ],
         liveUrl: "https://www.swarajhospital.in/",
         isPrivateRepo: true,
+        twiceShowcase: {
+          canvasColor: "#C0CAC9",
+          liveIframeUrl: "https://www.swarajhospital.in/",
+          macbook1Screens: [
+            "/images/swaraj-hero.png",
+            "/images/swaraj-specialties.png",
+            "/images/swaraj-doctors.png",
+            "/images/swaraj-comparison.png",
+            "/images/swaraj-diagnostics.png",
+          ],
+          framelessScreen: "/images/swaraj-doctors.png",
+          fullBleedScreen: "/images/swaraj-comparison.png",
+          macbook2Screen: "/images/swaraj-specialties.png",
+          mobileScreens: [
+            "/images/swaraj-mobile-hero.png",
+            "/images/swaraj-mobile-doctors.png",
+            "/images/swaraj-mobile-hero.png",
+          ],
+        },
         galleryImages: [
           {
             src: "/images/swaraj-hero.png",
