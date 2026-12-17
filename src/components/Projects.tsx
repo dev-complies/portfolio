@@ -152,7 +152,7 @@ export default function Projects({
 
         <div className="mt-16 flex justify-center">
           <RoundedButton
-            onClick={() => onNavigate("#contact")}
+            href="/work"
             backgroundColor="#455CE9"
             className="text-base font-normal text-[#1c1d20]"
           >
