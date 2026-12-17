@@ -454,15 +454,6 @@ export const portfolioData = {
         fullCaseStudyHeight: 21600,
       },
     },
-    {
-      slug: "vespera-audio",
-      title: "Vespera Audio",
-      category: "Creative Direction",
-      year: "2024",
-      src: "/images/project-4.svg",
-      color: "#706D63",
-      href: "#work",
-    },
   ] satisfies ProjectItem[],
 
   testimonials: [
