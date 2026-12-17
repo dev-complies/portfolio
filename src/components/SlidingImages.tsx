@@ -8,7 +8,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
   switch (iconKey) {
     case "html":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="html-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FF6B3D" />
@@ -23,7 +23,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "css":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="css-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#38BDF8" />
@@ -38,7 +38,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "typescript":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="ts-top" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#5299E5" />
@@ -75,7 +75,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "python":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="py-blue" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#5A9FD4" />
@@ -105,7 +105,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "react":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="react-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#67E8F9" />
@@ -128,7 +128,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "nextjs":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="next-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#3F3F46" />
@@ -151,7 +151,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "nodejs":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="node-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#4ADE80" />
@@ -176,7 +176,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "tailwind":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="tw-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#7DD3FC" />
@@ -195,7 +195,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "figma":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           {/* 3D offset backing */}
           <g transform="translate(0, 6)" opacity="0.22">
             <rect x="34" y="16" width="52" height="88" rx="22" fill="#1c1d20" />
@@ -210,7 +210,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "gsap":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="gsap-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#A3E635" />
@@ -235,7 +235,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "photoshop":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="ps-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#002B4D" />
@@ -250,7 +250,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "firefly":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="ff-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#FF4D00" />
@@ -267,7 +267,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "leetcode":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="lc-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#2D2D2D" />
@@ -283,7 +283,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "antigravity":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="ag-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#60A5FA" />
@@ -300,7 +300,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "claude":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="cl-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#F29B7B" />
@@ -320,7 +320,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "codex":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="cx-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#34D399" />
@@ -337,7 +337,7 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
 
     case "docker":
       return (
-        <svg viewBox="0 0 120 120" className="h-12 w-12 sm:h-[62px] sm:w-[62px]">
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
           <defs>
             <linearGradient id="doc-g" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#60A5FA" />
@@ -386,7 +386,6 @@ export default function SlidingImages() {
     offset: ["start end", "end start"],
   });
 
-  const x1 = useTransform(scrollYProgress, [0, 1], [-60, 60]);
   const circleHeight = useTransform(scrollYProgress, [0, 0.9], [50, 0]);
   const allTech = [...portfolioData.techRow1, ...portfolioData.techRow2];
 
@@ -395,15 +394,25 @@ export default function SlidingImages() {
       ref={containerRef}
       className="relative z-10 flex flex-col overflow-hidden bg-white pt-12 pb-20 sm:pt-16 sm:pb-24"
     >
-      {/* Single Horizontal Row */}
-      <motion.div
-        style={{ x: x1 }}
-        className="relative flex w-full flex-nowrap items-center justify-center gap-2 px-4 sm:gap-3"
-      >
-        {allTech.map((item) => (
-          <TechTile key={item.name} item={item} />
-        ))}
-      </motion.div>
+      {/* Continuous Infinite Left-Flowing Marquee */}
+      <div className="relative w-full overflow-hidden">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+          className="flex w-max flex-nowrap items-center"
+        >
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              className="flex shrink-0 flex-nowrap items-center gap-6 pr-6 sm:gap-10 sm:pr-10"
+            >
+              {allTech.map((item) => (
+                <TechTile key={`${copy}-${item.name}`} item={item} />
+              ))}
+            </div>
+          ))}
+        </motion.div>
+      </div>
 
       {/* Signature Curved Transition Dome into Footer */}
       <motion.div
