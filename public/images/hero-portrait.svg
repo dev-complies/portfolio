@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#b5b9ba" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#999D9E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2e30"/>
+      <stop offset="100%" stop-color="#141516"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c5f63"/>
+      <stop offset="100%" stop-color="#3d3f42"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g1)"/>
+  <circle cx="400" cy="310" r="115" fill="url(#skin)"/>
+  <path d="M295 290 C295 210 345 180 400 180 C455 180 505 210 505 290 C490 250 450 235 400 235 C350 235 310 250 295 290 Z" fill="#1c1d20"/>
+  <rect x="362" y="405" width="76" height="80" rx="20" fill="url(#skin)"/>
+  <path d="M130 1000 C130 680 220 500 400 500 C580 500 670 680 670 1000 Z" fill="url(#suit)"/>
+  <path d="M350 500 L400 620 L450 500 Z" fill="#d4d6d8" opacity="0.85"/>
+  <path d="M388 525 L412 525 L406 640 L394 640 Z" fill="#141516"/>
+</svg>

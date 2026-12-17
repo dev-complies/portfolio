@@ -1,0 +1,467 @@
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
+export interface ProjectCaseStudy {
+  subtitle: string;
+  role: string;
+  duration: string;
+  tools: string[];
+  problem: string;
+  insight: string;
+  solutions: string[];
+  metrics: ProjectMetric[];
+  behanceUrl?: string;
+  liveUrl?: string;
+  githubUrl?: string;
+  galleryImages?: { src: string; caption: string }[];
+  fullCaseStudyImage?: string;
+  fullCaseStudyWidth?: number;
+  fullCaseStudyHeight?: number;
+  footerBannerImage?: string;
+  researchStats?: ProjectMetric[];
+  studentQuotes?: { quote: string; author: string }[];
+  persona?: {
+    name: string;
+    details: string;
+    quote: string;
+    scores: { label: string; value: string }[];
+  };
+  threeFixes?: { number: string; title: string; before: string; after: string }[];
+  reflection?: string;
+}
+
+export interface ProjectItem {
+  slug: string;
+  title: string;
+  category: string;
+  year: string;
+  src: string;
+  color: string;
+  href: string;
+  caseStudy?: ProjectCaseStudy;
+}
+
+export interface TechIconItem {
+  name: string;
+  category: string;
+  tileColor: string;
+  darkTile?: boolean;
+  accent: string;
+  iconKey:
+    | "html"
+    | "css"
+    | "typescript"
+    | "python"
+    | "react"
+    | "nextjs"
+    | "nodejs"
+    | "tailwind"
+    | "figma"
+    | "gsap"
+    | "photoshop"
+    | "firefly"
+    | "docker"
+    | "leetcode";
+}
+
+export interface SocialLink {
+  name: string;
+  href: string;
+}
+
+export interface TestimonialItem {
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+  avatar?: string;
+  date?: string;
+  source?: string;
+}
+
+export interface ExperienceMilestone {
+  period: string;
+  role: string;
+  company: string;
+  description: string;
+  isCurrent?: boolean;
+}
+
+export const portfolioData = {
+  personal: {
+    firstName: "Dev",
+    lastName: "Maheshwari",
+    fullName: "Dev Maheshwari",
+    copyrightName: "Dev",
+    roleLines: ["UI/UX Designer &", "Full Stack Developer"],
+    currentRole: "UI/UX Designer & Full Stack Developer",
+    currentCompany: "Undergrads Media",
+    currentPeriod: "Present",
+    currentSummary:
+      "Architecting scalable web applications, interactive interfaces, and end-to-end product experiences.",
+    locationTop: "Located in",
+    locationBottom: "Noida, India",
+    timeZone: "Asia/Kolkata",
+    timeZoneLabel: "IST",
+    email: "designer.who.codes.1@gmail.com",
+    phone: "+91 6397250196",
+    heroImage: "/images/hero-cutout.png",
+    aboutPhrase:
+      "Crafting expressive digital products where thoughtful design meets solid engineering. Building at the intersection of motion, aesthetics, and full-stack performance.",
+    aboutSubtext:
+      "Currently working as a UI/UX Designer & Full Stack Developer at Undergrads Media — combining user experience craft, interactive motion, and scalable backend systems.",
+    editionYear: "2026 © Edition",
+  },
+
+  experienceTimeline: [
+    {
+      period: "Present",
+      role: "UI/UX Designer & Full Stack Developer",
+      company: "Undergrads Media",
+      description:
+        "Leading end-to-end UX flows, interactive front-end motion, and scalable full-stack architecture across web products.",
+      isCurrent: true,
+    },
+    {
+      period: "June 2026",
+      role: "UI Designer & Developer",
+      company: "Undergrads Media",
+      description:
+        "Joined Undergrads Media crafting responsive user interfaces, design systems, and engaging front-end experiences.",
+      isCurrent: false,
+    },
+  ] satisfies ExperienceMilestone[],
+
+  preloaderWords: [
+    "नमस्ते",
+    "Hello",
+    "Bonjour",
+    "Ciao",
+    "Olà",
+    "やあ",
+    "Hallå",
+    "Hallo",
+  ],
+
+  navItems: [
+    { title: "Work", href: "#work" },
+    { title: "About", href: "#about" },
+    { title: "Testimonials", href: "#testimonials" },
+    { title: "Contact", href: "#contact" },
+  ],
+
+  projects: [
+    {
+      slug: "google-classroom-redesign",
+      title: "Google Classroom Redesign",
+      category: "UI/UX Case Study & Research",
+      year: "2026",
+      src: "/images/project-classroom-cover.jpg",
+      color: "#F3F2EE",
+      href: "https://www.behance.net/gallery/251473569/Fixing-the-Classroom-Anxiety-Loop?platform=direct",
+      caseStudy: {
+        subtitle:
+          "Fixing the Classroom Anxiety Loop — Redesigning Google Classroom's 11:57 PM submission flow from a silent black box into a deterministic, trust-first experience.",
+        role: "UX Researcher & Product Designer (Solo)",
+        duration: "4 Weeks • Mobile (iOS & Android)",
+        tools: ["Figma", "Photoshop", "Illustrator", "Notion"],
+        problem:
+          "Students submitting minutes before deadlines face silent upload stalls, ambiguous 'Submitting...' spinners, and lost confidence — with 82% of interviewed students having submitted twice by accident and 1,600+ Play Store users upvoting the same upload complaint.",
+        insight:
+          "Classroom shows status, but not safety. This isn't a submission UI — it's a trust UI. Every screen had one job: reassure the student that their work is safe, even on unstable networks.",
+        solutions: [
+          "Submission Heartbeat: Replaced indeterminate spinners with live progress bars, file size visibility, and a prominent green 'Turned in to your teacher' confirmation card with timestamp.",
+          "Actionable Network Recovery: Added an inline amber slow-connection reassurance banner ('Your work is safe and saving') and explicit offline recovery with one-tap Retry.",
+          "Reversible Unsubmit & Sync Transparency: Replaced low-visibility snackbars with clear 'Submission withdrawn' confirmation, scanner crash recovery ('Resume'), and 3-step sync states.",
+        ],
+        metrics: [
+          { value: "100%", label: "Task Completion" },
+          { value: "92%", label: "More Confident" },
+          { value: "4.6 / 5", label: "Satisfaction (up from 2/5)" },
+          { value: "80%", label: "Reduced Anxiety" },
+        ],
+        behanceUrl:
+          "https://www.behance.net/gallery/251473569/Fixing-the-Classroom-Anxiety-Loop?platform=direct",
+        fullCaseStudyImage: "/images/google-classroom-case-study.webp",
+        footerBannerImage: "/images/google-classroom-footer-banner.webp",
+        researchStats: [
+          { value: "7", label: "Students Interviewed" },
+          { value: "48", label: "App Store Reviews" },
+          { value: "82%", label: "Submitted Twice" },
+          { value: "1,600+", label: "Upvoted Upload Bug" },
+        ],
+        studentQuotes: [
+          {
+            quote:
+              "I always screenshot the confirmation. It's the only way I trust it saved.",
+            author: "Priya, 10th Grade",
+          },
+          {
+            quote:
+              "One time I unsubmitted to fix a typo and my file was just... gone.",
+            author: "Marcus, College Freshman",
+          },
+          {
+            quote:
+              "It says 'slow connection' but doesn't tell me if my work is safe. So I just wait and pray.",
+            author: "Zoya, 12th Grade",
+          },
+        ],
+        persona: {
+          name: "Aanya Sharma",
+          details: "19 • B.Tech CS, Year 2 (Pune University) • Android, Laptop & Tablet",
+          quote: "I just need to know it went through — I shouldn't have to guess.",
+          scores: [
+            { label: "Motivation", value: "5 / 5" },
+            { label: "Frustration", value: "4 / 5" },
+            { label: "App Confidence", value: "2 / 5" },
+          ],
+        },
+        threeFixes: [
+          {
+            number: "4.1",
+            title: "Give the submission a heartbeat",
+            before: "Tiny indeterminate bar with disabled Turn in button and weak status text.",
+            after: "Live progress bar inside the attachment card, MB count, and a prominent green 'Turned in to your teacher' card with timestamp.",
+          },
+          {
+            number: "4.2",
+            title: "Turn network warnings into next steps",
+            before: "Silent upload stalls or generic 'Something went wrong' snackbar.",
+            after: "Inline amber slow-connection banner ('Your work is safe and saving') and offline recovery card with one-tap Try again.",
+          },
+          {
+            number: "4.3",
+            title: "Make unsubmit reversible in the head",
+            before: "Dark low-consequence snackbar that made 5/7 students panic about losing files.",
+            after: "Explicit green 'Submission withdrawn' pill while keeping all attachments intact and restoring Turn in.",
+          },
+        ],
+        reflection:
+          "Designing as a user tempted me to add extra settings and toggles, but interviewing other students proved people wanted fewer decisions, not more. This isn't a submission UI — it's a trust UI.",
+      },
+    },
+    {
+      slug: "undergrads-media-redesign",
+      title: "Undergrads Media Redesign",
+      category: "UI/UX & Web Design",
+      year: "2026",
+      src: "/images/project-undergrads-cover.png",
+      color: "#171312",
+      href: "https://www.behance.net/gallery/258078641/Undergrads-Media-Website-Redesign-UIUX-Case-Study?platform=direct",
+      caseStudy: {
+        subtitle:
+          "Digital Re/Imagined — Transforming Undergrads Media's online presence into an expressive, conversion-focused editorial experience.",
+        role: "UI/UX Designer & Developer",
+        duration: "Web & Brand System",
+        tools: ["Figma", "Photoshop", "Canva"],
+        problem:
+          "Undergrads Media's legacy presence didn't reflect their multi-disciplinary scale—spanning film production, enterprise tech, ERP, and marketing. Reaching out proactively, I earned full ownership to modernize their digital experience without losing their core brand heritage.",
+        insight:
+          "Clarity isn't the opposite of creativity—it gives the visual story purpose. Structuring the site as a 5-step funnel (Introduce → Establish → Explain → Prove → Convert) turned agency storytelling into measurable client trust.",
+        solutions: [
+          "Editorial Art Direction: Paired Fraunces, Sora, and Inter on a light dotted-grid canvas with Charcoal (#171312), Signal (#FC6E3D), and Heritage (#ECC05C) accents.",
+          "Story as an Interface: Replaced static About copy with a dark, chaptered Studio Evolution timeline (2014 — Today) and a live UG capabilities widget.",
+          "Capabilities & Enterprise Proof: Designed modular Brand Identity, Content Calendar, and Enterprise Digital Transformation showcases backed by real client case cards.",
+        ],
+        metrics: [
+          { value: "50+", label: "Projects Delivered" },
+          { value: "90%+", label: "Client Retention" },
+          { value: "80+", label: "Products Shipped" },
+          { value: "5-Step", label: "UX Funnel" },
+        ],
+        behanceUrl:
+          "https://www.behance.net/gallery/258078641/Undergrads-Media-Website-Redesign-UIUX-Case-Study?platform=direct",
+        fullCaseStudyImage: "/images/undergrads-case-study.png",
+        fullCaseStudyWidth: 1440,
+        fullCaseStudyHeight: 21600,
+      },
+    },
+    {
+      slug: "swaraj-hospital",
+      title: "Swaraj Hospital",
+      category: "Full Stack & UI/UX",
+      year: "2026",
+      src: "/images/swaraj-hero.png",
+      color: "#1F2A44",
+      href: "https://www.swarajhospital.in/",
+      caseStudy: {
+        subtitle:
+          "End-to-end hospital platform & OPD booking system for Swaraj Hospital and Research Institute (NABH Pre-accredited, Balangir).",
+        role: "Full Stack Developer & UI/UX Designer",
+        duration: "Production Web App & Admin CMS",
+        tools: [
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js & Express",
+          "Prisma & PostgreSQL",
+          "Twilio OTP",
+          "Razorpay",
+        ],
+        problem:
+          "Patients needed a trustworthy digital front door to explore 12+ medical specialties, check live doctor schedules, and book OPD appointments online without phone queues or fragmented information.",
+        insight:
+          "Healthcare software has to feel calm, credible, and effortless—combining transparent clinical trust (NABH credentials, ICU/NICU comparisons) with a frictionless SMS OTP and Razorpay booking flow.",
+        solutions: [
+          "Multi-Step OPD Booking: Twilio SMS OTP verification, patient profile management, live doctor schedule selection, and Razorpay payment verification.",
+          "Editorial Clinical Interface: Sticky-stacking sections, 12 specialty detail routes, 9 diagnostic showcases, and a transparent Swaraj vs. Local Hospitals comparison.",
+          "JWT-Protected Admin CMS: Dedicated /admin dashboard to manage OPD bookings, leads, doctor schedules, specializations, and published health articles.",
+        ],
+        metrics: [
+          { value: "12+", label: "Medical Specialties" },
+          { value: "9", label: "Diagnostic Units" },
+          { value: "Twilio", label: "SMS OTP Auth" },
+          { value: "Razorpay", label: "Online OPD Pay" },
+        ],
+        liveUrl: "https://www.swarajhospital.in/",
+        githubUrl: "https://github.com/dev-complies/swarajhospital",
+        galleryImages: [
+          {
+            src: "/images/swaraj-hero.png",
+            caption: "Hero & Multispeciality Introduction — NABH Pre-accredited Care",
+          },
+          {
+            src: "/images/swaraj-specialties.png",
+            caption: "12+ Medical Specialities Carousel & Interactive Department Cards",
+          },
+        ],
+      },
+    },
+    {
+      slug: "vespera-audio",
+      title: "Vespera Audio",
+      category: "Creative Direction",
+      year: "2024",
+      src: "/images/project-4.svg",
+      color: "#706D63",
+      href: "#work",
+    },
+  ] satisfies ProjectItem[],
+
+  testimonials: [
+    {
+      quote:
+        "Dev took full ownership of our website—turning our vision into a standout digital product in just a month. Curious, empathetic, and relentlessly iterative, he's a true asset to Undergrads Media.",
+      author: "Rrituraj Bohidar",
+      role: "Marketing & Operations",
+      company: "Undergrads Media",
+      avatar: "/images/rrituraj.jpg",
+      date: "Aug 2026",
+      source: "LinkedIn",
+    },
+  ] satisfies TestimonialItem[],
+
+  techRow1: [
+    {
+      name: "HTML",
+      category: "Markup",
+      tileColor: "#f0e3df",
+      accent: "#E34F26",
+      iconKey: "html",
+    },
+    {
+      name: "CSS",
+      category: "Styling",
+      tileColor: "#dfe7f0",
+      accent: "#1572B6",
+      iconKey: "css",
+    },
+    {
+      name: "TypeScript",
+      category: "Language",
+      tileColor: "#e3e8ef",
+      accent: "#3178C6",
+      iconKey: "typescript",
+    },
+    {
+      name: "Python",
+      category: "Language",
+      tileColor: "#e2e8ef",
+      accent: "#3776AB",
+      iconKey: "python",
+    },
+    {
+      name: "React",
+      category: "Library",
+      tileColor: "#dce6eb",
+      accent: "#00B4D8",
+      iconKey: "react",
+    },
+    {
+      name: "Next.js",
+      category: "Framework",
+      tileColor: "#1c1d20",
+      darkTile: true,
+      accent: "#ffffff",
+      iconKey: "nextjs",
+    },
+    {
+      name: "Node.js",
+      category: "Runtime",
+      tileColor: "#dfe8e1",
+      accent: "#339933",
+      iconKey: "nodejs",
+    },
+    {
+      name: "Tailwind",
+      category: "Styling",
+      tileColor: "#dce9f0",
+      accent: "#38BDF8",
+      iconKey: "tailwind",
+    },
+  ] satisfies TechIconItem[],
+
+  techRow2: [
+    {
+      name: "Figma",
+      category: "UI / UX Design",
+      tileColor: "#eae4e2",
+      accent: "#F24E1E",
+      iconKey: "figma",
+    },
+    {
+      name: "GSAP",
+      category: "Motion",
+      tileColor: "#e2e8dc",
+      accent: "#6BBF00",
+      iconKey: "gsap",
+    },
+    {
+      name: "Photoshop",
+      category: "Design Tool",
+      tileColor: "#dce3ec",
+      accent: "#31A8FF",
+      iconKey: "photoshop",
+    },
+    {
+      name: "Firefly",
+      category: "Generative AI",
+      tileColor: "#ebe2ec",
+      accent: "#FF4D00",
+      iconKey: "firefly",
+    },
+    {
+      name: "Docker",
+      category: "DevOps & Tools",
+      tileColor: "#dde4ec",
+      accent: "#2496ED",
+      iconKey: "docker",
+    },
+    {
+      name: "LeetCode",
+      category: "DSA",
+      tileColor: "#ece7df",
+      accent: "#FFA116",
+      iconKey: "leetcode",
+    },
+  ] satisfies TechIconItem[],
+
+  socials: [
+    { name: "GitHub", href: "https://github.com/dev-complies" },
+    { name: "LinkedIn", href: "https://www.linkedin.com/in/dev-maheshwari-/" },
+    { name: "Behance", href: "https://www.behance.net/devmaheshwari7" },
+  ] satisfies SocialLink[],
+};
