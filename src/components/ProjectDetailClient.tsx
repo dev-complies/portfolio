@@ -109,6 +109,7 @@ function TwiceProjectShowcase({
   const [interactiveLive, setInteractiveLive] = useState(false);
   const [zoomedMobile, setZoomedMobile] = useState<string | null>(null);
   const mobileRowRef = useRef<HTMLDivElement>(null);
+  const domeRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress: mobileProgress } = useScroll({
     target: mobileRowRef,
@@ -116,6 +117,12 @@ function TwiceProjectShowcase({
   });
   const middleMobileY = useTransform(mobileProgress, [0, 1], [40, -40]);
   const sideMobileY = useTransform(mobileProgress, [0, 1], [-20, 20]);
+
+  const { scrollYProgress: domeProgress } = useScroll({
+    target: domeRef,
+    offset: ["start end", "end end"],
+  });
+  const domeHeight = useTransform(domeProgress, [0, 0.9], [40, 0]);
 
   useEffect(() => {
     if (interactiveLive) return;
@@ -301,12 +308,16 @@ function TwiceProjectShowcase({
       </AnimatePresence>
 
       {/* Curved Sage-Gray Dome Transition into Dark Footer */}
-      <div className="relative h-10 w-full overflow-visible">
+      <motion.div
+        ref={domeRef}
+        style={{ height: domeHeight }}
+        className="relative w-full overflow-visible"
+      >
         <div
           style={{ backgroundColor: showcase.canvasColor }}
           className="absolute -left-[10%] z-10 h-[1550%] w-[120%] rounded-b-[50%] shadow-[0px_60px_50px_rgba(0,0,0,0.748)]"
         />
-      </div>
+      </motion.div>
     </div>
   );
 }
