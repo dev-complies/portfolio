@@ -195,7 +195,7 @@ function LaptopShowcase({
   title: string;
 }) {
   const [screenIndex, setScreenIndex] = useState(0);
-  const [interactiveLive, setInteractiveLive] = useState(false);
+  const [interactiveLive, setInteractiveLive] = useState(true);
 
   useEffect(() => {
     if (interactiveLive) return;
@@ -415,9 +415,11 @@ export default function ProjectDetailClient({
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     gsap.registerPlugin(ScrollTrigger);
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
     lenisRef.current = lenis;
+    lenis.scrollTo(0, { immediate: true });
     lenis.on("scroll", ScrollTrigger.update);
 
     const tick = (time: number) => lenis.raf(time * 1000);
