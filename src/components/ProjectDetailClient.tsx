@@ -275,92 +275,26 @@ function MobileShowcase({
   showcase: NonNullable<NonNullable<ProjectItem["caseStudy"]>["twiceShowcase"]>;
   title: string;
 }) {
-  const [zoomedMobile, setZoomedMobile] = useState<string | null>(null);
-  const mobileRowRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress: mobileProgress } = useScroll({
-    target: mobileRowRef,
-    offset: ["start end", "end start"],
-  });
-  const middleMobileY = useTransform(mobileProgress, [0, 1], [40, -40]);
-  const sideMobileY = useTransform(mobileProgress, [0, 1], [-20, 20]);
-
   return (
     <div
       style={{ backgroundColor: showcase.canvasColor }}
       className="relative w-full pt-20 pb-10 sm:pt-28"
     >
-      {/* 3-Column Scalable & Staggered Mobile Showcase (Center = Live Interactive iPhone) */}
-      <div
-        ref={mobileRowRef}
-        className="px-6 pb-24 sm:px-12 sm:pb-32 md:px-20"
-      >
-        <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-center gap-8 sm:grid-cols-3 sm:gap-8 lg:gap-14">
-          {showcase.mobileScreens.map((mobileSrc, idx) =>
-            idx === 1 ? (
-              <motion.div
-                key="live-iphone-center"
-                style={{ y: middleMobileY }}
-                className="relative mx-auto aspect-[430/780] w-full max-w-[390px] rounded-[40px] border-[9px] border-[#18191b] bg-[#18191b] shadow-[0_30px_70px_rgba(0,0,0,0.3)]"
-              >
-                {/* Dynamic Island */}
-                <div className="pointer-events-none absolute top-2 left-1/2 z-20 h-4 w-20 -translate-x-1/2 rounded-full bg-[#0e0f10]" />
-                <div className="relative h-full w-full overflow-hidden rounded-[31px] bg-white">
-                  <ScaledLiveIframe
-                    src={showcase.liveIframeUrl}
-                    title={`${title} mobile live website`}
-                    targetWidth={430}
-                    targetHeight={780}
-                  />
-                </div>
-              </motion.div>
-            ) : (
-              <motion.button
-                key={`${mobileSrc}-${idx}`}
-                type="button"
-                onClick={() => setZoomedMobile(mobileSrc)}
-                style={{ y: sideMobileY }}
-                className="group relative mx-auto aspect-[390/844] w-full max-w-[360px] cursor-zoom-in overflow-hidden rounded-[26px] shadow-[0_24px_55px_rgba(0,0,0,0.22)] transition-transform duration-500 ease-out hover:scale-[1.03]"
-              >
-                <Image
-                  src={mobileSrc}
-                  alt={`${title} mobile view ${idx + 1}`}
-                  fill
-                  className="object-cover object-top"
-                />
-              </motion.button>
-            )
-          )}
+      {/* Centered Tall Live Interactive iPhone */}
+      <div className="px-6 pb-24 sm:px-12 sm:pb-32 md:px-20">
+        <div className="relative mx-auto aspect-[390/844] w-full max-w-[380px] rounded-[44px] border-[10px] border-[#18191b] bg-[#18191b] shadow-[0_30px_70px_rgba(0,0,0,0.3)]">
+          {/* Dynamic Island */}
+          <div className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-4 w-24 -translate-x-1/2 rounded-full bg-[#0e0f10]" />
+          <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-white">
+            <ScaledLiveIframe
+              src={showcase.liveIframeUrl}
+              title={`${title} mobile live website`}
+              targetWidth={390}
+              targetHeight={844}
+            />
+          </div>
         </div>
       </div>
-
-      {/* Mobile Screen Zoom Lightbox */}
-      <AnimatePresence>
-        {zoomedMobile && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setZoomedMobile(null)}
-            className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-black/80 p-6 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ duration: 0.25, ease: [0.33, 1, 0.68, 1] }}
-              className="relative aspect-[390/844] h-[85vh] max-h-[844px] overflow-hidden rounded-[32px] shadow-2xl"
-            >
-              <Image
-                src={zoomedMobile}
-                alt={`${title} mobile preview`}
-                fill
-                className="object-cover object-top"
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Curved Sage-Gray Dome Transition into Dark Footer */}
       <SageDomeTransition color={showcase.canvasColor} />
