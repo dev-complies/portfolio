@@ -18,7 +18,7 @@ export default function Testimonials() {
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-start">
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-3 text-xs tracking-widest text-neutral-500 uppercase">
-                <Briefcase className="h-4 w-4 stroke-[1.75] text-[#455CE9]" />
+                <Briefcase className="h-4 w-4 stroke-[1.75] text-[#1E1829]" />
                 <span>Experience Timeline</span>
               </div>
               <p className="text-xl font-normal tracking-tight text-[#1c1d20] sm:text-2xl">
@@ -45,13 +45,13 @@ export default function Testimonials() {
                   <span
                     className={`absolute top-2 -left-8 flex h-4 w-4 items-center justify-center rounded-full border ${
                       milestone.isCurrent
-                        ? "border-[#455CE9] bg-[#455CE9]/15"
+                        ? "border-[#1E1829] bg-[#1E1829]/15"
                         : "border-neutral-400 bg-white"
                     }`}
                   >
                     <span
                       className={`h-2 w-2 rounded-full ${
-                        milestone.isCurrent ? "bg-[#455CE9]" : "bg-neutral-400"
+                        milestone.isCurrent ? "bg-[#1E1829]" : "bg-neutral-400"
                       }`}
                     />
                   </span>
@@ -82,7 +82,7 @@ export default function Testimonials() {
           {/* Education Row */}
           <div className="mt-12 flex flex-col justify-between gap-6 border-t border-neutral-200 pt-10 lg:flex-row lg:items-center">
             <div className="flex items-center gap-3 text-xs tracking-widest text-neutral-500 uppercase">
-              <GraduationCap className="h-4 w-4 stroke-[1.75] text-[#455CE9]" />
+              <GraduationCap className="h-4 w-4 stroke-[1.75] text-[#1E1829]" />
               <span>Education</span>
             </div>
 
@@ -114,7 +114,7 @@ export default function Testimonials() {
             className="mx-auto flex max-w-[900px] flex-col items-center text-center"
           >
             <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-neutral-300/80 bg-white px-4 py-1.5 text-xs tracking-widest text-neutral-500 uppercase">
-              <span className="h-2 w-2 rounded-full bg-[#455CE9]" />
+              <span className="h-2 w-2 rounded-full bg-[#1E1829]" />
               <span>Endorsement</span>
             </div>
 
