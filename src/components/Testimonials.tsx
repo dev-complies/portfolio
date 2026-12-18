@@ -11,7 +11,7 @@ export default function Testimonials() {
   const endorsement = portfolioData.testimonials[0];
 
   return (
-    <div id="testimonials" className="relative z-10 bg-white text-[#1c1d20]">
+    <div className="relative z-10 bg-white text-[#1c1d20]">
       {/* Section 1: Experience Timeline at Undergrads Media */}
       <section className="px-6 pt-16 pb-24 sm:px-12 md:px-24 lg:px-36">
         <div className="mx-auto max-w-[1300px] border-t border-b border-neutral-300 py-12 sm:py-16">
@@ -105,7 +105,10 @@ export default function Testimonials() {
 
       {/* Section 2: Distinct Centered Endorsement Band */}
       {endorsement && (
-        <section className="bg-[#f6f6f6] px-6 py-24 sm:px-12 sm:py-32 md:px-24 lg:px-36">
+        <section
+          id="testimonials"
+          className="bg-[#f6f6f6] px-6 py-24 sm:px-12 sm:py-32 md:px-24 lg:px-36"
+        >
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}

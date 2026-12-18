@@ -584,15 +584,25 @@ function SwarajCaseStudyContent({
           ))}
         </div>
 
-        {/* 06. Project Passport */}
+        {/* 06. Tech Stack & Project Passport */}
         <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-6 sm:p-8">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs tracking-widest text-neutral-500 uppercase">
-              06 · Project Information
+              06 · Project Information &amp; Tech Stack
             </p>
             <p className="text-xs text-neutral-500">
               {details.confidentialityNote}
             </p>
+          </div>
+          <div className="mb-6 flex flex-wrap gap-2">
+            {details.techStack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-full bg-[#1E1829] px-3.5 py-1.5 text-xs font-medium text-white"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {details.details.map((row) => (

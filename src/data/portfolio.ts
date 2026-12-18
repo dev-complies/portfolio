@@ -29,6 +29,7 @@ export interface ProjectCaseStudy {
   };
   swarajDetails?: {
     tags: string[];
+    techStack: string[];
     overview: string;
     problem: string;
     solutionIntro: string;
@@ -207,11 +208,15 @@ export const portfolioData = {
         role: "Full Stack Developer · Undergrads Media",
         duration: "Healthcare Management & Appointment Booking Platform",
         tools: [
-          "Full Stack Development",
-          "Healthcare",
-          "Multi-Role Dashboard",
-          "CMS",
-          "Live",
+          "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
+          "Express",
+          "Prisma",
+          "PostgreSQL",
+          "Twilio OTP",
+          "Razorpay",
         ],
         problem:
           "Managing patient appointments, callback requests, doctor information and website content through disconnected workflows can create operational inefficiencies. The challenge was to provide patients with a simple booking experience while giving hospital staff dedicated tools to manage their daily responsibilities.",
@@ -238,6 +243,17 @@ export const portfolioData = {
             "Multi-Role Dashboard",
             "CMS",
             "Live",
+          ],
+          techStack: [
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Node.js",
+            "Express",
+            "Prisma",
+            "PostgreSQL",
+            "Twilio OTP",
+            "Razorpay",
           ],
           overview:
             "Developed a full-stack healthcare platform for Swaraj Hospital that connects patient-facing services with internal administrative operations. The platform features three dedicated interfaces for patients, administrators and super administrators, bringing appointment management, doctor directories, patient enquiries, recruitment and content management into a unified digital ecosystem.",

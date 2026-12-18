@@ -289,7 +289,7 @@ export default function WorkArchiveClient() {
 
         {/* Projects List or 2-Column Grid */}
         <section
-          onMouseMove={(e) => viewMode === "list" && moveItems(e.clientX, e.clientY)}
+          onMouseMove={(e) => moveItems(e.clientX, e.clientY)}
           onMouseLeave={() => setModal((prev) => ({ ...prev, active: false }))}
           className="px-6 pb-20 sm:px-12 md:px-24 lg:px-36"
         >
@@ -330,10 +330,19 @@ export default function WorkArchiveClient() {
               </div>
             ) : (
               <div className="grid gap-12 sm:grid-cols-2 lg:gap-16">
-                {filteredProjects.map((project: ProjectItem) => (
+                {filteredProjects.map((project: ProjectItem, index: number) => (
                   <Link
                     key={project.slug}
                     href={`/work/${project.slug}`}
+                    onClick={() => setModal({ active: false, index })}
+                    onMouseEnter={(e) => {
+                      moveItems(e.clientX, e.clientY);
+                      setModal({ active: true, index });
+                    }}
+                    onMouseLeave={(e) => {
+                      moveItems(e.clientX, e.clientY);
+                      setModal({ active: false, index });
+                    }}
                     className="group flex flex-col gap-5"
                   >
                     <div
@@ -411,14 +420,14 @@ export default function WorkArchiveClient() {
         ref={cursorRef}
         variants={scaleAnimation}
         initial="initial"
-        animate={modal.active && viewMode === "list" ? "enter" : "closed"}
+        animate={modal.active ? "enter" : "closed"}
         className="pointer-events-none fixed top-0 left-0 z-30 hidden h-20 w-20 rounded-full bg-[#455CE9] md:flex"
       />
       <motion.div
         ref={cursorLabelRef}
         variants={scaleAnimation}
         initial="initial"
-        animate={modal.active && viewMode === "list" ? "enter" : "closed"}
+        animate={modal.active ? "enter" : "closed"}
         className="pointer-events-none fixed top-0 left-0 z-30 hidden h-20 w-20 items-center justify-center text-sm font-normal text-white md:flex"
       >
         View
