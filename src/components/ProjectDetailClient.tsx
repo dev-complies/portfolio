@@ -244,6 +244,8 @@ function LaptopShowcase({
           <ScaledLiveIframe
             src={showcase.liveIframeUrl}
             title={`${title} live website`}
+            targetWidth={1680}
+            targetHeight={1050}
           />
         ) : (
           <AnimatePresence mode="wait">
