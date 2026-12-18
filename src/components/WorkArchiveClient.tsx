@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { LayoutGrid, List } from "lucide-react";
+import { LayoutGrid, List, Sparkles, X } from "lucide-react";
 import { portfolioData, ProjectItem } from "@/data/portfolio";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -91,12 +91,47 @@ function WorkCurtain({ onDone }: { onDone: () => void }) {
 const filters = ["All", "Full Stack", "UI/UX"] as const;
 type FilterType = (typeof filters)[number];
 
+interface ProjectMatch {
+  slug: string;
+  score: number;
+  reason: string;
+  matchedKeywords: string[];
+}
+
+interface MatchResult {
+  overallScore: number;
+  summary: string;
+  matchedSkills: string[];
+  projects: ProjectMatch[];
+  mode: "gemini" | "openai" | "semantic-scorer";
+}
+
+const SAMPLE_JDS = [
+  {
+    label: "Full Stack Engineer",
+    text: "Looking for a Full Stack Engineer experienced with React, Next.js, TypeScript, Node.js, Express, PostgreSQL, Prisma, authentication (OTP/JWT), payment integrations like Razorpay, and building role-based admin dashboards and CMS workflows.",
+  },
+  {
+    label: "UI/UX Designer",
+    text: "Seeking a UI/UX Product Designer strong in Figma, user research, usability testing, wireframing, mobile redesigns, design systems, and turning ambiguous user pain points into clear, trust-first digital experiences.",
+  },
+  {
+    label: "Product Engineer",
+    text: "Hiring a hybrid Product Engineer comfortable owning both interface craft (Tailwind CSS, motion/GSAP, responsive web) and scalable full-stack architecture with Python, TypeScript, Docker, and AI-assisted workflows.",
+  },
+];
+
 export default function WorkArchiveClient() {
   const router = useRouter();
   const [showCurtain, setShowCurtain] = useState(true);
   const [filter, setFilter] = useState<FilterType>("All");
   const [viewMode, setViewMode] = useState<"list" | "grid">("grid");
   const [modal, setModal] = useState({ active: false, index: 0 });
+  const [matcherOpen, setMatcherOpen] = useState(false);
+  const [jdText, setJdText] = useState("");
+  const [isMatching, setIsMatching] = useState(false);
+  const [matchError, setMatchError] = useState<string | null>(null);
+  const [matchResult, setMatchResult] = useState<MatchResult | null>(null);
 
   const lenisRef = useRef<Lenis | null>(null);
   const domeRef = useRef<HTMLDivElement>(null);
@@ -197,10 +232,49 @@ export default function WorkArchiveClient() {
     [router]
   );
 
-  const filteredProjects = portfolioData.projects.filter((p) => {
-    if (filter === "All") return true;
-    return p.category.toLowerCase().includes(filter.toLowerCase());
-  });
+  const handleMatchJD = async (rawText?: string) => {
+    const query = (rawText ?? jdText).trim();
+    if (query.length < 10) {
+      setMatchError("Paste a short role description (at least 10 characters).");
+      return;
+    }
+    setMatchError(null);
+    setIsMatching(true);
+    try {
+      const res = await fetch("/api/match-jd", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobDescription: query }),
+      });
+      const data = (await res.json()) as MatchResult & { error?: string };
+      if (!res.ok) {
+        setMatchError(data.error ?? "Could not score job description.");
+        return;
+      }
+      setMatchResult(data);
+      setFilter("All");
+    } catch {
+      setMatchError("Network error while analyzing job description.");
+    } finally {
+      setIsMatching(false);
+    }
+  };
+
+  const matchMap = new Map<string, ProjectMatch>(
+    (matchResult?.projects ?? []).map((m) => [m.slug, m])
+  );
+
+  const filteredProjects = portfolioData.projects
+    .filter((p) => {
+      if (filter === "All") return true;
+      return p.category.toLowerCase().includes(filter.toLowerCase());
+    })
+    .sort((a, b) => {
+      if (!matchResult) return 0;
+      const scoreA = matchMap.get(a.slug)?.score ?? 0;
+      const scoreB = matchMap.get(b.slug)?.score ?? 0;
+      return scoreB - scoreA;
+    });
 
   const moveItems = (x: number, y: number) => {
     xMoveContainer.current?.(x);
@@ -229,7 +303,7 @@ export default function WorkArchiveClient() {
 
             {/* Filter Pills + List/Grid Toggle */}
             <div className="mt-14 flex flex-wrap items-center justify-between gap-6">
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 {filters.map((item) => (
                   <Magnetic key={item} strength={0.25}>
                     <button
@@ -248,6 +322,25 @@ export default function WorkArchiveClient() {
                     </button>
                   </Magnetic>
                 ))}
+
+                <Magnetic strength={0.25}>
+                  <button
+                    type="button"
+                    onClick={() => setMatcherOpen((prev) => !prev)}
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-colors duration-300 ${
+                      matcherOpen || matchResult
+                        ? "bg-[#1E1829] text-white"
+                        : "border border-neutral-300 text-[#1c1d20] hover:border-[#1E1829] hover:text-[#1E1829]"
+                    }`}
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    <span>
+                      {matchResult
+                        ? `Matched · ${matchResult.overallScore}%`
+                        : "Match JD"}
+                    </span>
+                  </button>
+                </Magnetic>
               </div>
 
               <div className="flex items-center gap-3">
@@ -284,6 +377,150 @@ export default function WorkArchiveClient() {
                 </Magnetic>
               </div>
             </div>
+
+            {/* Collapsible Job Description Matcher Panel */}
+            <AnimatePresence initial={false}>
+              {matcherOpen && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                  animate={{ opacity: 1, height: "auto", marginTop: 28 }}
+                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                  transition={{ duration: 0.35, ease: [0.33, 1, 0.68, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="rounded-3xl border border-neutral-200 bg-[#fafafa] p-6 sm:p-8">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <p className="inline-flex items-center gap-2 text-xs tracking-widest text-[#1E1829] uppercase">
+                          <Sparkles className="h-3.5 w-3.5" />
+                          <span>Job Description Matcher</span>
+                        </p>
+                        <p className="mt-1.5 text-sm font-light text-neutral-600">
+                          Paste a role description to rank my most relevant
+                          projects and matched skills.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setMatcherOpen(false)}
+                        aria-label="Close matcher"
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-neutral-300 bg-white text-[#1c1d20] transition-colors hover:bg-[#1c1d20] hover:text-white"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    {/* Quick Sample Roles */}
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] tracking-wider text-neutral-400 uppercase">
+                        Try sample:
+                      </span>
+                      {SAMPLE_JDS.map((sample) => (
+                        <button
+                          key={sample.label}
+                          type="button"
+                          onClick={() => {
+                            setJdText(sample.text);
+                            void handleMatchJD(sample.text);
+                          }}
+                          className="cursor-pointer rounded-full border border-neutral-300 bg-white px-3 py-1 text-xs text-neutral-700 transition-colors hover:border-[#1E1829] hover:text-[#1E1829]"
+                        >
+                          {sample.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <textarea
+                      value={jdText}
+                      onChange={(e) => setJdText(e.target.value)}
+                      rows={4}
+                      placeholder="Paste job description, required skills, or responsibilities..."
+                      className="mt-4 w-full resize-y rounded-2xl border border-neutral-300 bg-white px-4 py-3 text-sm font-light text-[#1c1d20] placeholder-neutral-400 outline-none focus:border-[#1E1829]"
+                    />
+
+                    {matchError && (
+                      <p className="mt-2 text-xs text-red-600">{matchError}</p>
+                    )}
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          disabled={isMatching}
+                          onClick={() => void handleMatchJD()}
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1E1829] px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-[#455CE9] disabled:opacity-50"
+                        >
+                          <Sparkles className="h-3.5 w-3.5" />
+                          <span>
+                            {isMatching ? "Analyzing..." : "Analyze Fit"}
+                          </span>
+                        </button>
+                        {matchResult && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setMatchResult(null);
+                              setJdText("");
+                              setMatchError(null);
+                            }}
+                            className="cursor-pointer rounded-full border border-neutral-300 bg-white px-4 py-2.5 text-xs font-medium text-neutral-700 transition-colors hover:border-[#1c1d20] hover:text-[#1c1d20]"
+                          >
+                            Clear
+                          </button>
+                        )}
+                      </div>
+                      {matchResult && (
+                        <span className="font-mono text-[11px] text-neutral-400 uppercase">
+                          {matchResult.mode === "semantic-scorer"
+                            ? "Semantic Scorer"
+                            : `AI · ${matchResult.mode}`}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Overall Match Result Strip */}
+                    {matchResult && (
+                      <div className="mt-6 rounded-2xl bg-[#1E1829] p-5 text-white sm:p-6">
+                        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                          <div className="max-w-[780px]">
+                            <p className="text-xs tracking-widest text-neutral-300 uppercase">
+                              Role Fit Summary
+                            </p>
+                            <p className="mt-1.5 text-sm leading-relaxed font-light text-neutral-100 sm:text-base">
+                              {matchResult.summary}
+                            </p>
+                          </div>
+                          <div className="shrink-0 rounded-2xl bg-white/10 px-5 py-3 text-center">
+                            <p className="text-3xl font-normal tracking-tight text-white">
+                              {matchResult.overallScore}%
+                            </p>
+                            <p className="text-[10px] tracking-widest text-neutral-300 uppercase">
+                              Overall Fit
+                            </p>
+                          </div>
+                        </div>
+
+                        {matchResult.matchedSkills.length > 0 && (
+                          <div className="mt-4 flex flex-wrap gap-2 border-t border-white/10 pt-4">
+                            <span className="mr-1 self-center text-[11px] tracking-wider text-neutral-400 uppercase">
+                              Matched Skills:
+                            </span>
+                            {matchResult.matchedSkills.map((skill) => (
+                              <span
+                                key={skill}
+                                className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white"
+                              >
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </section>
 
@@ -296,79 +533,110 @@ export default function WorkArchiveClient() {
           <div className="mx-auto max-w-[1300px]">
             {viewMode === "list" ? (
               <div className="flex w-full flex-col border-b border-neutral-300">
-                {filteredProjects.map((project: ProjectItem, index: number) => (
-                  <Link
-                    key={project.slug}
-                    href={`/work/${project.slug}`}
-                    onClick={() => setModal({ active: false, index })}
-                    onMouseEnter={(e) => {
-                      moveItems(e.clientX, e.clientY);
-                      setModal({ active: true, index });
-                    }}
-                    onMouseLeave={(e) => {
-                      moveItems(e.clientX, e.clientY);
-                      setModal({ active: false, index });
-                    }}
-                    className="group flex w-full cursor-pointer flex-col justify-between gap-2 border-t border-neutral-300 py-10 transition-opacity duration-200 hover:opacity-65 sm:flex-row sm:items-center sm:px-8 sm:py-14"
-                  >
-                    <div className="transition-transform duration-400 ease-out group-hover:-translate-x-2.5">
-                      <h2 className="text-3xl font-normal tracking-tight sm:text-5xl lg:text-6xl">
-                        {project.title}
-                      </h2>
-                      {project.caseStudy && (
-                        <p className="mt-2 max-w-[540px] text-sm font-light text-neutral-500">
-                          {project.caseStudy.subtitle}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-4 text-sm font-light text-neutral-600 transition-transform duration-400 ease-out group-hover:translate-x-2.5 sm:text-base">
-                      <span>{project.category}</span>
-                      <span className="text-neutral-400">({project.year})</span>
-                    </div>
-                  </Link>
-                ))}
+                {filteredProjects.map((project: ProjectItem, index: number) => {
+                  const match = matchMap.get(project.slug);
+                  return (
+                    <Link
+                      key={project.slug}
+                      href={`/work/${project.slug}`}
+                      onClick={() => setModal({ active: false, index })}
+                      onMouseEnter={(e) => {
+                        moveItems(e.clientX, e.clientY);
+                        setModal({ active: true, index });
+                      }}
+                      onMouseLeave={(e) => {
+                        moveItems(e.clientX, e.clientY);
+                        setModal({ active: false, index });
+                      }}
+                      className="group flex w-full cursor-pointer flex-col justify-between gap-2 border-t border-neutral-300 py-10 transition-opacity duration-200 hover:opacity-65 sm:flex-row sm:items-center sm:px-8 sm:py-14"
+                    >
+                      <div className="transition-transform duration-400 ease-out group-hover:-translate-x-2.5">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <h2 className="text-3xl font-normal tracking-tight sm:text-5xl lg:text-6xl">
+                            {project.title}
+                          </h2>
+                          {match && (
+                            <span className="rounded-full bg-[#1E1829] px-3 py-1 text-xs font-medium text-white">
+                              {match.score}% Match
+                            </span>
+                          )}
+                        </div>
+                        {match ? (
+                          <p className="mt-2 max-w-[600px] text-sm font-normal text-[#1E1829]">
+                            {match.reason}
+                          </p>
+                        ) : (
+                          project.caseStudy && (
+                            <p className="mt-2 max-w-[540px] text-sm font-light text-neutral-500">
+                              {project.caseStudy.subtitle}
+                            </p>
+                          )
+                        )}
+                      </div>
+                      <div className="flex items-center gap-4 text-sm font-light text-neutral-600 transition-transform duration-400 ease-out group-hover:translate-x-2.5 sm:text-base">
+                        <span>{project.category}</span>
+                        <span className="text-neutral-400">({project.year})</span>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             ) : (
               <div className="grid gap-12 sm:grid-cols-2 lg:gap-16">
-                {filteredProjects.map((project: ProjectItem, index: number) => (
-                  <Link
-                    key={project.slug}
-                    href={`/work/${project.slug}`}
-                    onClick={() => setModal({ active: false, index })}
-                    onMouseEnter={(e) => {
-                      moveItems(e.clientX, e.clientY);
-                      setModal({ active: true, index });
-                    }}
-                    onMouseLeave={(e) => {
-                      moveItems(e.clientX, e.clientY);
-                      setModal({ active: false, index });
-                    }}
-                    className="group flex flex-col gap-5"
-                  >
-                    <div
-                      style={{ backgroundColor: project.color }}
-                      className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden p-8 transition-transform duration-500 ease-out group-hover:scale-[0.98] sm:p-12"
+                {filteredProjects.map((project: ProjectItem, index: number) => {
+                  const match = matchMap.get(project.slug);
+                  return (
+                    <Link
+                      key={project.slug}
+                      href={`/work/${project.slug}`}
+                      onClick={() => setModal({ active: false, index })}
+                      onMouseEnter={(e) => {
+                        moveItems(e.clientX, e.clientY);
+                        setModal({ active: true, index });
+                      }}
+                      onMouseLeave={(e) => {
+                        moveItems(e.clientX, e.clientY);
+                        setModal({ active: false, index });
+                      }}
+                      className="group flex flex-col gap-5"
                     >
-                      <div className="relative h-full w-full overflow-hidden shadow-xl transition-transform duration-500 ease-out group-hover:scale-105">
-                        <Image
-                          src={project.src}
-                          alt={project.title}
-                          fill
-                          className="object-contain"
-                        />
+                      <div
+                        style={{ backgroundColor: project.color }}
+                        className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden p-8 transition-transform duration-500 ease-out group-hover:scale-[0.98] sm:p-12 ${
+                          match && index === 0 ? "ring-2 ring-[#1E1829]" : ""
+                        }`}
+                      >
+                        {match && (
+                          <span className="absolute top-4 left-4 z-10 rounded-full bg-[#1E1829] px-3 py-1 text-xs font-medium text-white shadow-md">
+                            {match.score}% Match
+                          </span>
+                        )}
+                        <div className="relative h-full w-full overflow-hidden shadow-xl transition-transform duration-500 ease-out group-hover:scale-105">
+                          <Image
+                            src={project.src}
+                            alt={project.title}
+                            fill
+                            className="object-contain"
+                          />
+                        </div>
                       </div>
-                    </div>
-                    <div className="border-b border-neutral-300 pb-4">
-                      <h2 className="text-2xl font-normal tracking-tight sm:text-3xl">
-                        {project.title}
-                      </h2>
-                      <div className="mt-2 flex items-center justify-between text-sm font-light text-neutral-600">
-                        <span>{project.category}</span>
-                        <span>{project.year}</span>
+                      <div className="border-b border-neutral-300 pb-4">
+                        <h2 className="text-2xl font-normal tracking-tight sm:text-3xl">
+                          {project.title}
+                        </h2>
+                        <div className="mt-2 flex items-center justify-between text-sm font-light text-neutral-600">
+                          <span>{project.category}</span>
+                          <span>{project.year}</span>
+                        </div>
+                        {match && (
+                          <p className="mt-3 text-xs leading-relaxed font-normal text-[#1E1829]">
+                            {match.reason}
+                          </p>
+                        )}
                       </div>
-                    </div>
-                  </Link>
-                ))}
+                    </Link>
+                  );
+                })}
               </div>
             )}
           </div>
