@@ -512,8 +512,6 @@ export const portfolioData = {
       role: "Marketing & Operations",
       company: "Undergrads Media",
       avatar: "/images/rrituraj.jpg",
-      date: "Aug 2026",
-      source: "LinkedIn",
     },
   ] satisfies TestimonialItem[],
 

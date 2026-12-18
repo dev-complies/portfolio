@@ -144,8 +144,6 @@ export default function Testimonials() {
                 </p>
                 <p className="text-sm font-light text-neutral-600">
                   {endorsement.role} · {endorsement.company}
-                  {endorsement.source ? ` · ${endorsement.source}` : ""}
-                  {endorsement.date ? ` (${endorsement.date})` : ""}
                 </p>
               </div>
             </div>
