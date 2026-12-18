@@ -64,9 +64,10 @@ function ScaledLiveIframe({
         <button
           type="button"
           onClick={() => setIsUnlocked(true)}
-          className="absolute inset-0 z-10 flex cursor-pointer items-end justify-center bg-transparent pb-4"
+          aria-label="Click to scroll live inside preview"
+          className="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-transparent"
         >
-          <span className="rounded-full bg-[#141516]/85 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-transform hover:scale-105">
+          <span className="rounded-full bg-[#141516]/80 px-4 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
             Click to scroll live
           </span>
         </button>
@@ -280,12 +281,15 @@ function MobileShowcase({
       style={{ backgroundColor: showcase.canvasColor }}
       className="relative w-full pt-20 pb-10 sm:pt-28"
     >
-      {/* Centered Tall Live Interactive iPhone */}
-      <div className="px-6 pb-24 sm:px-12 sm:pb-32 md:px-20">
-        <div className="relative mx-auto aspect-[390/844] w-full max-w-[400px] rounded-[46px] border-[10px] border-[#18191b] bg-[#18191b] shadow-[0_30px_70px_rgba(0,0,0,0.3)]">
+      {/* Centered Live Interactive iPhone (fits cleanly inside viewport) */}
+      <div className="flex flex-col items-center px-6 pb-20 sm:px-12 sm:pb-28 md:px-20">
+        <p className="mb-4 text-[11px] tracking-widest text-[#1c1d20]/65 uppercase">
+          Mobile Experience · Click phone to scroll live
+        </p>
+        <div className="relative mx-auto aspect-[390/844] h-[78vh] max-h-[760px] w-auto max-w-[90vw] rounded-[44px] border-[10px] border-[#18191b] bg-[#18191b] shadow-[0_30px_70px_rgba(0,0,0,0.3)]">
           {/* Dynamic Island */}
-          <div className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-4 w-24 -translate-x-1/2 rounded-full bg-[#0e0f10]" />
-          <div className="relative h-full w-full overflow-hidden rounded-[36px] bg-white">
+          <div className="pointer-events-none absolute top-2.5 left-1/2 z-20 h-4 w-22 -translate-x-1/2 rounded-full bg-[#0e0f10]" />
+          <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-white">
             <ScaledLiveIframe
               src={showcase.liveIframeUrl}
               title={`${title} mobile live website`}
