@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import { portfolioData } from "@/data/portfolio";
+import PortfolioAIChat from "@/components/PortfolioAIChat";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -27,6 +28,7 @@ export default function RootLayout({
     >
       <body className="bg-[#141516] font-sans text-[#1c1d20] selection:bg-[#455CE9] selection:text-white">
         {children}
+        <PortfolioAIChat />
       </body>
     </html>
   );
