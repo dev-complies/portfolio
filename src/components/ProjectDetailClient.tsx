@@ -64,9 +64,10 @@ function ScaledLiveIframe({
         <button
           type="button"
           onClick={() => setIsUnlocked(true)}
-          className="absolute inset-0 z-10 flex cursor-pointer items-end justify-center bg-transparent pb-4"
+          aria-label="Click to scroll live"
+          className="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-transparent"
         >
-          <span className="rounded-full bg-[#141516]/85 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-transform hover:scale-105">
+          <span className="rounded-full bg-[#141516]/85 px-4 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
             Click to scroll live
           </span>
         </button>
@@ -289,8 +290,8 @@ function MobileShowcase({
             <ScaledLiveIframe
               src={showcase.liveIframeUrl}
               title={`${title} mobile live website`}
-              targetWidth={390}
-              targetHeight={790}
+              targetWidth={440}
+              targetHeight={890}
             />
           </div>
         </div>
