@@ -637,6 +637,146 @@ function SwarajCaseStudyContent({
   );
 }
 
+function Tilt3DCard({
+  screen,
+  featured = false,
+  onSelect,
+}: {
+  screen: { src: string; title: string; role: string };
+  featured?: boolean;
+  onSelect: () => void;
+}) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({
+      rx: -py * 12,
+      ry: px * 14,
+    });
+  };
+
+  return (
+    <div className={`[perspective:1200px] ${featured ? "lg:col-span-2" : ""}`}>
+      <button
+        type="button"
+        onClick={onSelect}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+        style={{
+          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${
+            tilt.rx !== 0 || tilt.ry !== 0 ? 1.02 : 1
+          })`,
+          transformStyle: "preserve-3d",
+        }}
+        className="group relative w-full cursor-zoom-in overflow-hidden rounded-2xl border border-neutral-200 bg-white p-3 text-left shadow-[0_20px_50px_rgba(20,21,22,0.1)] transition-transform duration-200 ease-out hover:shadow-[0_32px_70px_rgba(30,24,41,0.2)] sm:p-4"
+      >
+        <div className="relative aspect-[1600/909] w-full overflow-hidden rounded-xl border border-neutral-100 bg-neutral-50">
+          <Image
+            src={screen.src}
+            alt={screen.title}
+            fill
+            unoptimized
+            className="object-contain"
+          />
+        </div>
+        <div className="mt-3 flex items-center justify-between gap-3 px-1">
+          <p className="text-sm font-medium tracking-tight text-[#1c1d20] sm:text-base">
+            {screen.title}
+          </p>
+          <span className="rounded-full bg-[#1E1829] px-3 py-0.5 text-[11px] font-medium text-white">
+            {screen.role}
+          </span>
+        </div>
+      </button>
+    </div>
+  );
+}
+
+function Admin3DGallery({
+  screens,
+}: {
+  screens: { src: string; title: string; role: string }[];
+}) {
+  const [selected, setSelected] = useState<{
+    src: string;
+    title: string;
+    role: string;
+  } | null>(null);
+
+  return (
+    <section className="bg-white px-6 pb-24 sm:px-12 md:px-24 lg:px-36">
+      <div className="mx-auto max-w-[1300px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-t border-neutral-300 pt-12">
+          <div>
+            <p className="text-xs tracking-widest text-[#1E1829] uppercase">
+              07 · Admin &amp; Super Admin Consoles
+            </p>
+            <h2 className="mt-2 text-2xl font-normal tracking-tight text-[#1c1d20] sm:text-3xl">
+              Multi-Role Dashboard Interfaces
+            </h2>
+          </div>
+          <p className="text-xs text-neutral-500">
+            Hover to tilt in 3D · Click any screen to inspect full-size
+          </p>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-2">
+          {screens.map((screen, idx) => (
+            <Tilt3DCard
+              key={screen.src}
+              screen={screen}
+              featured={idx === 0}
+              onSelect={() => setSelected(screen)}
+            />
+          ))}
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-[100] flex cursor-zoom-out items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-10"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[1200px] overflow-hidden rounded-2xl bg-white p-3 shadow-2xl sm:p-4"
+            >
+              <div className="relative aspect-[1600/909] w-full overflow-hidden rounded-xl">
+                <Image
+                  src={selected.src}
+                  alt={selected.title}
+                  fill
+                  unoptimized
+                  className="object-contain"
+                />
+              </div>
+              <div className="mt-3 flex items-center justify-between px-2">
+                <p className="text-sm font-medium text-[#1c1d20]">
+                  {selected.title}
+                </p>
+                <span className="rounded-full bg-[#1E1829] px-3 py-0.5 text-xs text-white">
+                  {selected.role}
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
+
 function CurvedFooterDome({
   footerBannerImage,
   title,
@@ -875,6 +1015,11 @@ export default function ProjectDetailClient({
         {/* 3. Structured Client Project Details (Swaraj Hospital 01–06) */}
         {cs?.swarajDetails && (
           <SwarajCaseStudyContent details={cs.swarajDetails} />
+        )}
+
+        {/* 3.5 Interactive 3D Admin & Super Admin Dashboard Gallery */}
+        {cs?.swarajDetails?.adminScreens && (
+          <Admin3DGallery screens={cs.swarajDetails.adminScreens} />
         )}
 
         {/* 4. Mobile Screens Showcase + Curved Sage Dome into Dark Footer */}

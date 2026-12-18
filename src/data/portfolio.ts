@@ -46,6 +46,7 @@ export interface ProjectCaseStudy {
     highlights: { value: string; label: string }[];
     details: { label: string; value: string; href?: string }[];
     confidentialityNote: string;
+    adminScreens?: { src: string; title: string; role: string }[];
   };
   fullCaseStudyImage?: string;
   fullCaseStudyWidth?: number;
@@ -329,6 +330,33 @@ export const portfolioData = {
           ],
           confidentialityNote:
             "Source code is private to maintain client confidentiality.",
+          adminScreens: [
+            {
+              src: "/images/swaraj-admin-overview.png",
+              title: "Superadmin Operations Overview",
+              role: "Super Admin",
+            },
+            {
+              src: "/images/swaraj-admin-opd.png",
+              title: "OPD Appointments & Razorpay Status",
+              role: "Admin & Super Admin",
+            },
+            {
+              src: "/images/swaraj-admin-leads.png",
+              title: "Callback Leads Management",
+              role: "Admin & Super Admin",
+            },
+            {
+              src: "/images/swaraj-admin-doctors.png",
+              title: "Doctor Directory & Schedules",
+              role: "Admin & Super Admin",
+            },
+            {
+              src: "/images/swaraj-admin-careers.png",
+              title: "Careers & Job Openings CMS",
+              role: "Super Admin",
+            },
+          ],
         },
         twiceShowcase: {
           canvasColor: "#C0CAC9",
