@@ -86,6 +86,8 @@ export interface TechIconItem {
     | "css"
     | "typescript"
     | "python"
+    | "streamlit"
+    | "numpy"
     | "react"
     | "nextjs"
     | "nodejs"
@@ -543,6 +545,20 @@ export const portfolioData = {
       tileColor: "#e2e8ef",
       accent: "#3776AB",
       iconKey: "python",
+    },
+    {
+      name: "Streamlit",
+      category: "Data Apps",
+      tileColor: "#f2e3e3",
+      accent: "#FF4B4B",
+      iconKey: "streamlit",
+    },
+    {
+      name: "NumPy",
+      category: "Data Science",
+      tileColor: "#dee8f0",
+      accent: "#4DABCF",
+      iconKey: "numpy",
     },
     {
       name: "React",

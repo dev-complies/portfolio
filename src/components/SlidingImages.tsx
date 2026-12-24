@@ -103,6 +103,74 @@ function Tech3DIcon({ iconKey }: { iconKey: TechIconItem["iconKey"] }) {
         </svg>
       );
 
+    case "streamlit":
+      return (
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
+          <defs>
+            <linearGradient id="st-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#FF6B6B" />
+              <stop offset="100%" stopColor="#E11D48" />
+            </linearGradient>
+          </defs>
+          {/* 3D extruded tile */}
+          <rect x="18" y="24" width="84" height="84" rx="22" fill="#881337" />
+          <rect
+            x="18"
+            y="16"
+            width="84"
+            height="84"
+            rx="22"
+            fill="url(#st-bg)"
+            stroke="white"
+            strokeOpacity="0.35"
+            strokeWidth="2"
+          />
+          {/* Streamlit crown mark */}
+          <path d="M60 36L74 60H46L60 36Z" fill="white" />
+          <path d="M32 46L49 60L38 74L32 46Z" fill="#FFE4E6" />
+          <path d="M88 46L71 60L82 74L88 46Z" fill="#FFE4E6" />
+          <path d="M38 74L46 60H74L82 74H38Z" fill="white" fillOpacity="0.92" />
+        </svg>
+      );
+
+    case "numpy":
+      return (
+        <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
+          <defs>
+            <linearGradient id="np-top" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#6CE5E8" />
+              <stop offset="100%" stopColor="#4DABCF" />
+            </linearGradient>
+            <linearGradient id="np-right" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#4D77CF" />
+              <stop offset="100%" stopColor="#2B4C9B" />
+            </linearGradient>
+          </defs>
+          {/* 3D shadow */}
+          <polygon points="60,22 96,42 96,82 60,102 24,82 24,42" fill="#0F172A" opacity="0.25" />
+          {/* Top face */}
+          <polygon points="60,16 96,36 60,56 24,36" fill="url(#np-top)" />
+          {/* Left face */}
+          <polygon points="24,36 60,56 60,96 24,76" fill="#4DABCF" />
+          {/* Right face */}
+          <polygon points="96,36 60,56 60,96 96,76" fill="url(#np-right)" />
+          {/* Subtle grid lines on top face */}
+          <line x1="42" y1="26" x2="78" y2="46" stroke="white" strokeOpacity="0.4" strokeWidth="2" />
+          <line x1="78" y1="26" x2="42" y2="46" stroke="white" strokeOpacity="0.4" strokeWidth="2" />
+          {/* Stylized N on left face */}
+          <path
+            d="M34 68V52L50 72V56"
+            fill="none"
+            stroke="white"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Subtle cube bevel on right face */}
+          <line x1="78" y1="46" x2="78" y2="86" stroke="white" strokeOpacity="0.25" strokeWidth="2" />
+        </svg>
+      );
+
     case "react":
       return (
         <svg viewBox="0 0 120 120" className="h-14 w-14 sm:h-[74px] sm:w-[74px]">
