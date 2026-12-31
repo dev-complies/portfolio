@@ -47,6 +47,9 @@ export interface ProjectCaseStudy {
     details: { label: string; value: string; href?: string }[];
     confidentialityNote: string;
     adminScreens?: { src: string; title: string; role: string }[];
+    challengeHeading?: string;
+    challengeChips?: string[];
+    matrixColumns?: [string, string];
   };
   fullCaseStudyImage?: string;
   fullCaseStudyWidth?: number;
@@ -375,6 +378,168 @@ export const portfolioData = {
             "/images/swaraj-mobile-doctors.png",
             "/images/swaraj-mobile-doctors.png",
           ],
+        },
+      },
+    },
+    {
+      slug: "krighub",
+      title: "KrigHub",
+      category: "Full Stack SaaS & Creator Platform",
+      year: "2026",
+      src: "/images/project-krighub-cover.png",
+      color: "#171717",
+      href: "https://krighub.vercel.app/",
+      caseStudy: {
+        subtitle:
+          "Built a full-stack creator identity and business platform (PWA) where filmmakers, photographers, designers, and editors showcase portfolios, discover local talent, manage cloud media, calculate pricing, and generate shareable client quotations.",
+        role: "Full Stack Developer · Undergrads Media",
+        duration: "Creator Marketplace, Cloud Storage & Quotation SaaS",
+        tools: [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Prisma",
+          "PostgreSQL",
+          "Backblaze B2 / S3",
+          "JWT & Google Auth",
+          "Nodemailer OTP",
+          "PWA",
+        ],
+        problem:
+          "Independent creative professionals juggle scattered tools—Instagram or Drive links for portfolios, spreadsheets for pricing, PDF templates for quotes, and ad-hoc DMs for client discovery. KrigHub brings identity, discovery, cloud storage, and billing into one installable web app.",
+        insight:
+          "Unifying three tailored experiences—a public discovery marketplace & creator portfolio engine, a creator workspace dashboard, and an internal admin console—lets creators move from getting discovered to sending a shareable quote in minutes.",
+        solutions: [
+          "Public Marketplace & Portfolios: Searchable creator directory with GPS area/city autocomplete, 3 portfolio templates (Editorial Minimal, Cinematic Dark, Modern Grid), reels carousel, and view analytics.",
+          "Creator Workspace Dashboard: Full project & media management, Backblaze B2 S3 cloud storage with edge-cached viewing, service pricing calculator, and save/share quotation builder with print-ready links.",
+          "Auth, Admin & PWA: Email OTP + Google OAuth authentication, Razorpay subscription/storage-addon schema, Undergrads/Admin moderation dashboard, and installable Progressive Web App support.",
+        ],
+        metrics: [
+          { value: "3", label: "Platform Experiences" },
+          { value: "3", label: "Portfolio Templates" },
+          { value: "PWA", label: "Installable Web App" },
+          { value: "Live", label: "Production Deployment" },
+        ],
+        liveUrl: "https://krighub.vercel.app/",
+        isPrivateRepo: true,
+        heroLogo3D: "/images/krighub-logo.png",
+        swarajDetails: {
+          tags: [
+            "Full Stack SaaS",
+            "Creator Economy",
+            "Progressive Web App",
+            "Cloud Storage (S3)",
+            "Quotation Builder",
+          ],
+          techStack: [
+            "Next.js 16",
+            "React 19",
+            "TypeScript",
+            "Tailwind CSS v4",
+            "Prisma ORM",
+            "PostgreSQL",
+            "Backblaze B2 / AWS S3",
+            "Edge CDN Caching",
+            "JWT (jose) & bcrypt",
+            "Nodemailer OTP",
+            "Google OAuth",
+            "QRCode",
+            "Zod",
+            "PWA (Service Worker)",
+          ],
+          overview:
+            "KrigHub is a flagship full-stack creative career platform and marketplace built under Undergrads Media with Next.js 16, Prisma, PostgreSQL, and S3-compatible Backblaze B2 storage. Creators get customizable public portfolios, GPS-powered local discovery, cloud asset vaults, a project pricing calculator, and shareable client quotations—packaged as an installable Progressive Web App.",
+          problem:
+            "Creative freelancers routinely stitch together fragmented tools to run their business: separate portfolio sites, Google Drive folders, manual pricing sheets, and static PDF quotes. The challenge was designing one cohesive, fast, privacy-aware platform covering both discovery and daily client operations.",
+          solutionIntro:
+            "Architected around three connected experiences sharing a single PostgreSQL + Prisma backend and S3-compatible media pipeline.",
+          challengeHeading: "Unifying Scattered Creator Workflows",
+          challengeChips: [
+            "Creator Portfolios",
+            "Cloud Storage",
+            "Quotation Builder",
+          ],
+          matrixColumns: ["Creator", "Admin"],
+          interfaces: [
+            {
+              title: "Marketplace & Portfolio",
+              description:
+                "Public discovery engine and customizable portfolio pages designed to help clients find and book local creators.",
+              items: [
+                "Searchable creator directory with GPS area & city matching",
+                "3 portfolio templates: Editorial, Cinematic Dark & Modern Grid",
+                "Interactive reels carousel & project galleries",
+                "Privacy toggles for public email & phone visibility",
+                "Shareable print-ready quotation view (/quote/[token])",
+                "Installable Progressive Web App with offline shell",
+              ],
+            },
+            {
+              title: "Creator Dashboard",
+              description:
+                "Day-to-day operating system for managing portfolios, cloud files, pricing, and client quotes.",
+              items: [
+                "Projects, videos & testimonials management",
+                "Backblaze B2 S3 cloud vault with quota tracking",
+                "Edge-cached media viewing (saves B2 bandwidth)",
+                "Project pricing calculator with profit margins",
+                "Quotation builder with save, new & share links",
+                "Profile analytics, billing & storage add-ons",
+              ],
+            },
+            {
+              title: "Admin Console",
+              description:
+                "Internal operations panel for managing creators, moderation, and platform oversight.",
+              items: [
+                "Protected admin & Undergrads login flow",
+                "Creator directory & profile oversight",
+                "Subscription & storage plan schema (Razorpay-ready)",
+                "Activity logs & analytics tracking",
+                "Centralized moderation & platform controls",
+                "Server-side Zod validation & JWT sessions",
+              ],
+            },
+          ],
+          roleMatrix: [
+            { feature: "Public Portfolio & Reels", admin: true, superAdmin: true },
+            { feature: "Backblaze B2 Cloud Vault", admin: true, superAdmin: true },
+            { feature: "Pricing Calculator", admin: true, superAdmin: true },
+            { feature: "Saved & Shareable Quotes", admin: true, superAdmin: true },
+            { feature: "GPS Location Discovery", admin: true, superAdmin: true },
+            { feature: "Admin Oversight Console", admin: false, superAdmin: true },
+            { feature: "Platform Moderation", admin: false, superAdmin: true },
+          ],
+          highlights: [
+            { value: "3", label: "Platform Experiences" },
+            { value: "3", label: "Portfolio Templates" },
+            { value: "25+", label: "API Route Handlers" },
+            { value: "B2", label: "Edge-Cached S3 Storage" },
+            { value: "PWA", label: "Installable Web App" },
+          ],
+          details: [
+            { label: "Product", value: "KrigHub" },
+            { label: "Parent Company", value: "Undergrads Media" },
+            { label: "Industry", value: "Creator Economy / SaaS" },
+            { label: "Role", value: "Full Stack Developer" },
+            { label: "Project Type", value: "Full-Stack Web App & PWA" },
+            { label: "Database", value: "PostgreSQL + Prisma" },
+            { label: "Status", value: "Live" },
+            { label: "Source Code", value: "Private" },
+            {
+              label: "Website",
+              value: "krighub.vercel.app",
+              href: "https://krighub.vercel.app/",
+            },
+          ],
+          confidentialityNote:
+            "Source code is private to protect active product infrastructure.",
+        },
+        twiceShowcase: {
+          canvasColor: "#EAE6DF",
+          liveIframeUrl: "https://krighub.vercel.app/",
+          macbook1Screens: [],
+          mobileScreens: [],
         },
       },
     },

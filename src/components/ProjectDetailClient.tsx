@@ -195,16 +195,17 @@ function LaptopShowcase({
   showcase: NonNullable<NonNullable<ProjectItem["caseStudy"]>["twiceShowcase"]>;
   title: string;
 }) {
+  const hasSlides = showcase.macbook1Screens.length > 0;
   const [screenIndex, setScreenIndex] = useState(0);
   const [interactiveLive, setInteractiveLive] = useState(true);
 
   useEffect(() => {
-    if (interactiveLive) return;
+    if (interactiveLive || !hasSlides) return;
     const timer = setInterval(() => {
       setScreenIndex((prev) => (prev + 1) % showcase.macbook1Screens.length);
     }, 2800);
     return () => clearInterval(timer);
-  }, [interactiveLive, showcase.macbook1Screens.length]);
+  }, [interactiveLive, hasSlides, showcase.macbook1Screens.length]);
 
   return (
     <div
@@ -215,28 +216,30 @@ function LaptopShowcase({
         <div className="flex items-center gap-2 text-xs tracking-widest text-[#1c1d20]/70 uppercase">
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-600" />
           <span>
-            {interactiveLive
+            {interactiveLive || !hasSlides
               ? "Interactive Live Website"
               : "Live Screens Tour (Auto-Play)"}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => setInteractiveLive((v) => !v)}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1c1d20] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#455CE9]"
-        >
-          {interactiveLive ? (
-            <>
-              <Play className="h-3 w-3" />
-              <span>Auto-Play Screens</span>
-            </>
-          ) : (
-            <>
-              <Globe className="h-3 w-3" />
-              <span>Interact Live</span>
-            </>
-          )}
-        </button>
+        {hasSlides && (
+          <button
+            type="button"
+            onClick={() => setInteractiveLive((v) => !v)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1c1d20] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#455CE9]"
+          >
+            {interactiveLive ? (
+              <>
+                <Play className="h-3 w-3" />
+                <span>Auto-Play Screens</span>
+              </>
+            ) : (
+              <>
+                <Globe className="h-3 w-3" />
+                <span>Interact Live</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
 
       <MacBookMockup>
@@ -425,7 +428,7 @@ function SwarajCaseStudyContent({
                 02 · The Challenge
               </span>
               <h3 className="mt-5 text-2xl font-normal tracking-tight text-[#1c1d20]">
-                Replacing Disconnected Workflows
+                {details.challengeHeading ?? "Replacing Disconnected Workflows"}
               </h3>
               <p className="mt-4 text-base leading-relaxed font-light text-neutral-600">
                 {details.problem}
@@ -433,17 +436,18 @@ function SwarajCaseStudyContent({
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-neutral-200 pt-5 text-xs text-neutral-500">
-              <span className="rounded-full bg-white px-3 py-1 font-medium text-[#1c1d20] shadow-xs">
-                OPD Booking
-              </span>
-              <span>+</span>
-              <span className="rounded-full bg-white px-3 py-1 font-medium text-[#1c1d20] shadow-xs">
-                Doctor Directory
-              </span>
-              <span>+</span>
-              <span className="rounded-full bg-white px-3 py-1 font-medium text-[#1c1d20] shadow-xs">
-                Hospital CMS
-              </span>
+              {(details.challengeChips ?? [
+                "OPD Booking",
+                "Doctor Directory",
+                "Hospital CMS",
+              ]).map((chip, idx, arr) => (
+                <React.Fragment key={chip}>
+                  <span className="rounded-full bg-white px-3 py-1 font-medium text-[#1c1d20] shadow-xs">
+                    {chip}
+                  </span>
+                  {idx < arr.length - 1 && <span>+</span>}
+                </React.Fragment>
+              ))}
             </div>
           </motion.div>
         </div>
@@ -525,8 +529,12 @@ function SwarajCaseStudyContent({
             <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
               <div className="grid grid-cols-[1fr_80px_100px] bg-[#1E1829] px-5 py-3.5 text-[11px] font-medium tracking-wider text-white uppercase">
                 <span>Module Access</span>
-                <span className="text-center">Admin</span>
-                <span className="text-center">Super Admin</span>
+                <span className="text-center">
+                  {details.matrixColumns?.[0] ?? "Admin"}
+                </span>
+                <span className="text-center">
+                  {details.matrixColumns?.[1] ?? "Super Admin"}
+                </span>
               </div>
               {details.roleMatrix.map((row, i) => {
                 const highlightAdmin = activeRoleIdx === 1 && row.admin;
