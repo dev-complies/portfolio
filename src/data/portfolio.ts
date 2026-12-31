@@ -205,8 +205,8 @@ export const portfolioData = {
       title: "Swaraj Hospital",
       category: "Full Stack & Multi-Role CMS",
       year: "2026",
-      src: "/images/swaraj-hero.png",
-      color: "#1F2A44",
+      src: "/images/project-swaraj-cover.png",
+      color: "#0E1628",
       href: "https://www.swarajhospital.in/",
       caseStudy: {
         subtitle:
