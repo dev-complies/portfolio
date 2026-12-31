@@ -73,7 +73,6 @@ export interface ProjectItem {
   category: string;
   year: string;
   src: string;
-  hoverSrc?: string;
   color: string;
   href: string;
   caseStudy?: ProjectCaseStudy;
@@ -207,7 +206,6 @@ export const portfolioData = {
       category: "Full Stack & Multi-Role CMS",
       year: "2026",
       src: "/images/project-swaraj-cover.png",
-      hoverSrc: "/images/swaraj-hero.png",
       color: "#0E1628",
       href: "https://www.swarajhospital.in/",
       caseStudy: {
@@ -550,8 +548,8 @@ export const portfolioData = {
       title: "Google Classroom Redesign",
       category: "UI/UX Case Study & Research",
       year: "2026",
-      src: "/images/project-classroom-cover.jpg",
-      color: "#F3F2EE",
+      src: "/images/project-classroom-logo-cover.png",
+      color: "#F1F3EF",
       href: "https://www.behance.net/gallery/251473569/Fixing-the-Classroom-Anxiety-Loop?platform=direct",
       caseStudy: {
         subtitle:
@@ -640,7 +638,7 @@ export const portfolioData = {
       title: "Undergrads Media Redesign",
       category: "UI/UX & Web Design",
       year: "2026",
-      src: "/images/project-undergrads-cover.png",
+      src: "/images/project-undergrads-logo-cover.png",
       color: "#171312",
       href: "https://www.behance.net/gallery/258078641/Undergrads-Media-Website-Redesign-UIUX-Case-Study?platform=direct",
       caseStudy: {
