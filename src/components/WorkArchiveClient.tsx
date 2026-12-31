@@ -616,8 +616,18 @@ export default function WorkArchiveClient() {
                             src={project.src}
                             alt={project.title}
                             fill
-                            className="object-contain"
+                            className={`object-contain transition-opacity duration-500 ease-out ${
+                              project.hoverSrc ? "group-hover:opacity-0" : ""
+                            }`}
                           />
+                          {project.hoverSrc && (
+                            <Image
+                              src={project.hoverSrc}
+                              alt={`${project.title} UI preview`}
+                              fill
+                              className="object-cover object-top opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"
+                            />
+                          )}
                         </div>
                       </div>
                       <div className="border-b border-neutral-300 pb-4">

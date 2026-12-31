@@ -73,6 +73,7 @@ export interface ProjectItem {
   category: string;
   year: string;
   src: string;
+  hoverSrc?: string;
   color: string;
   href: string;
   caseStudy?: ProjectCaseStudy;
@@ -206,6 +207,7 @@ export const portfolioData = {
       category: "Full Stack & Multi-Role CMS",
       year: "2026",
       src: "/images/project-swaraj-cover.png",
+      hoverSrc: "/images/swaraj-hero.png",
       color: "#0E1628",
       href: "https://www.swarajhospital.in/",
       caseStudy: {
