@@ -388,7 +388,7 @@ export const portfolioData = {
       year: "2026",
       src: "/images/project-krighub-cover.png",
       color: "#171717",
-      href: "https://krighub.vercel.app/",
+      href: "https://www.krighub.in/",
       caseStudy: {
         subtitle:
           "Built a full-stack creator identity and business platform (PWA) where filmmakers, photographers, designers, and editors showcase portfolios, discover local talent, manage cloud media, calculate pricing, and generate shareable client quotations.",
@@ -420,7 +420,7 @@ export const portfolioData = {
           { value: "PWA", label: "Installable Web App" },
           { value: "Live", label: "Production Deployment" },
         ],
-        liveUrl: "https://krighub.vercel.app/",
+        liveUrl: "https://www.krighub.in/",
         isPrivateRepo: true,
         heroLogo3D: "/images/krighub-logo.png",
         swarajDetails: {
@@ -528,8 +528,8 @@ export const portfolioData = {
             { label: "Source Code", value: "Private" },
             {
               label: "Website",
-              value: "krighub.vercel.app",
-              href: "https://krighub.vercel.app/",
+              value: "krighub.in",
+              href: "https://www.krighub.in/",
             },
           ],
           confidentialityNote:
@@ -537,7 +537,7 @@ export const portfolioData = {
         },
         twiceShowcase: {
           canvasColor: "#EAE6DF",
-          liveIframeUrl: "https://krighub.vercel.app/",
+          liveIframeUrl: "https://www.krighub.in/",
           macbook1Screens: [],
           mobileScreens: [],
         },
