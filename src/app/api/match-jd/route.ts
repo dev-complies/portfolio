@@ -172,7 +172,7 @@ Solutions: ${cs?.solutions.join(" | ") ?? ""}`;
     .join("\n---\n");
 
   return `Candidate: ${portfolioData.personal.fullName}
-Role: UI/UX Designer & Full Stack Developer (Currently at Undergrads Media)
+Role: Full Stack Developer & UI/UX Designer (Currently at Undergrads Media)
 Education: ${portfolioData.education.degree}, ${portfolioData.education.institution}
 Skills: ${skillList}
 Projects:

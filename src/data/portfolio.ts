@@ -136,7 +136,7 @@ export const portfolioData = {
     fullName: "Dev Maheshwari",
     copyrightName: "Dev",
     roleLines: ["UI/UX Designer &", "Full Stack Developer"],
-    currentRole: "UI/UX Designer & Full Stack Developer",
+    currentRole: "Full Stack Developer & UI/UX Designer",
     currentCompany: "Undergrads Media",
     currentPeriod: "Present",
     currentSummary:
@@ -152,7 +152,7 @@ export const portfolioData = {
     aboutPhrase:
       "Crafting expressive digital products where thoughtful design meets solid engineering. Building at the intersection of motion, aesthetics, and full-stack performance.",
     aboutSubtext:
-      "Currently working as a UI/UX Designer & Full Stack Developer at Undergrads Media — combining user experience craft, interactive motion, and scalable backend systems.",
+      "Currently working as a Full Stack Developer & UI/UX Designer at Undergrads Media — combining user experience craft, interactive motion, and scalable backend systems.",
     editionYear: "2026 © Edition",
   },
 
@@ -165,7 +165,7 @@ export const portfolioData = {
   experienceTimeline: [
     {
       period: "Present",
-      role: "UI/UX Designer & Full Stack Developer",
+      role: "Full Stack Developer & UI/UX Designer",
       company: "Undergrads Media",
       description:
         "Leading end-to-end UX flows, interactive front-end motion, and scalable full-stack architecture across web products.",
